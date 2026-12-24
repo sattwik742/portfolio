@@ -391,7 +391,7 @@ export function LeetCodeDashboard() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <SectionHeader
-            index="03"
+            index="01"
             eyebrow="LeetCode · Live"
             title="Problem-solving telemetry"
             description="Live progress synced directly from LeetCode — broken down by difficulty, language, CS subject, and individual DSA topics."

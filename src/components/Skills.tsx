@@ -1,8 +1,9 @@
 "use client";
 
 import type { ComponentType, MouseEvent } from "react";
+import Link from "next/link";
 import {
-  ArrowDownRight,
+  ArrowUpRight,
   BarChart3,
   Code2,
   Cpu,
@@ -54,17 +55,17 @@ export function Skills() {
             title="Technical stack & CS fundamentals"
             description="Languages, relational data tooling, analytics workflows, and core computer science subjects."
           />
-          <a
-            href="#leetcode"
+          <Link
+            href="/dashboard"
             className="mb-12 inline-flex w-fit shrink-0 items-center gap-1.5 rounded-full border border-border bg-surface px-3.5 py-1.5 font-mono text-[11px] text-muted transition-colors hover:border-border-strong hover:text-foreground"
           >
             <span
               className="h-1.5 w-1.5 rounded-full bg-success"
               aria-hidden="true"
             />
-            <span>Live LeetCode Progress</span>
-            <ArrowDownRight className="h-3.5 w-3.5" aria-hidden="true" />
-          </a>
+            <span>Live Coding Dashboard</span>
+            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </Link>
         </div>
 
         {/* Hairline 1px-border bento grid with per-cell spotlight */}

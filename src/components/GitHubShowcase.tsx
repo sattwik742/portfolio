@@ -53,7 +53,11 @@ function formatRelativeDate(iso: string): string {
   return `${Math.floor(months / 12)}y ago`;
 }
 
-export function GitHubShowcase() {
+export function GitHubShowcase({
+  standalone = false,
+}: {
+  standalone?: boolean;
+}) {
   const [data, setData] = useState<GitHubProfileData | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
@@ -123,18 +127,25 @@ export function GitHubShowcase() {
   }, [data, selectedLang]);
 
   return (
-    <div className="mt-12 space-y-5">
+    <div className={standalone ? "space-y-6" : "mt-12 space-y-5"}>
       {/* Sub-header row */}
-      <div className="flex flex-col gap-4 border-t border-border pt-10 sm:flex-row sm:items-end sm:justify-between">
+      <div
+        className={`flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between ${
+          standalone ? "" : "border-t border-border pt-10"
+        }`}
+      >
         <div>
-          <div className="mb-2 inline-flex items-center gap-2 font-mono text-[11px] tracking-wider text-muted uppercase">
-            <GitHubIcon className="h-3.5 w-3.5 text-foreground" />
-            <span>GitHub · Live Repositories</span>
+          <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-border bg-surface py-1 pr-3 pl-1 font-mono text-[11px] tracking-wider text-muted uppercase">
+            <span className="inline-flex h-5 min-w-6 items-center justify-center rounded-full border border-border-strong bg-surface-elevated px-1.5 text-[10px] font-medium text-foreground tabular-nums">
+              02
+            </span>
+            <GitHubIcon className="h-3 w-3 text-foreground" />
+            <span>GitHub · Live</span>
           </div>
-          <h3 className="font-display text-2xl font-semibold tracking-tight text-foreground">
-            Open-source &amp; practice repositories
-          </h3>
-          <p className="mt-1 text-sm text-muted">
+          <h2 className="font-display text-display-gradient text-3xl font-semibold tracking-[-0.03em] sm:text-4xl">
+            Open-source &amp; repositories
+          </h2>
+          <p className="mt-2 text-sm text-muted sm:text-[15px]">
             {data?.bio ??
               "Public repositories synced directly from GitHub, sorted by latest activity."}
           </p>
