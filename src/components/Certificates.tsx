@@ -46,6 +46,7 @@ const ISSUER_BADGE: Record<string, { code: string; accent: string }> = {
 
 export function Certificates() {
   const [filter, setFilter] = useState<FilterValue>("All");
+  const [hoveredCertId, setHoveredCertId] = useState<string | null>(null);
   const [selected, setSelected] = useState<CertificateItem | null>(null);
 
   const filteredCertificates =
@@ -132,8 +133,12 @@ export function Certificates() {
           </div>
         </div>
 
-        {/* Certificate cards grid */}
-        <motion.div layout className="grid gap-4 sm:grid-cols-2">
+        {/* Certificate cards grid with Aceternity sliding hover effect */}
+        <motion.div
+          layout
+          onMouseLeave={() => setHoveredCertId(null)}
+          className="grid gap-4 sm:grid-cols-2"
+        >
           <AnimatePresence mode="popLayout">
             {filteredCertificates.map((cert) => {
               const badge = ISSUER_BADGE[cert.id] ?? {
@@ -149,8 +154,27 @@ export function Certificates() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, scale: 0.98 }}
                   transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                  onMouseEnter={() => setHoveredCertId(cert.id)}
+                  className="relative p-1.5"
                 >
-                  <SpotlightCard className="h-full p-6 sm:p-7">
+                  <AnimatePresence>
+                    {hoveredCertId === cert.id && (
+                      <motion.span
+                        layoutId="aceternity-cert-hover"
+                        initial={{ opacity: 0 }}
+                        animate={{
+                          opacity: 1,
+                          transition: { duration: 0.16 },
+                        }}
+                        exit={{
+                          opacity: 0,
+                          transition: { duration: 0.16, delay: 0.08 },
+                        }}
+                        className="pointer-events-none absolute inset-0 rounded-[1.35rem] bg-accent/10 ring-1 ring-accent/25"
+                      />
+                    )}
+                  </AnimatePresence>
+                  <SpotlightCard className="relative z-10 h-full p-6 sm:p-7">
                     <div className="flex h-full flex-col justify-between">
                       <div>
                         <div className="flex items-start justify-between gap-4">

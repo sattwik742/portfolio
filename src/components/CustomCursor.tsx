@@ -12,17 +12,15 @@ export function CustomCursor() {
   const [hovered, setHovered] = useState(false);
   const [pressed, setPressed] = useState(false);
 
-  const mouseX = useMotionValue(-100);
-  const mouseY = useMotionValue(-100);
+  const mouseX = useMotionValue(-200);
+  const mouseY = useMotionValue(-200);
 
-  const ringX = useSpring(mouseX, { stiffness: 420, damping: 32, mass: 0.45 });
-  const ringY = useSpring(mouseY, { stiffness: 420, damping: 32, mass: 0.45 });
+  const ringX = useSpring(mouseX, { stiffness: 380, damping: 30, mass: 0.4 });
+  const ringY = useSpring(mouseY, { stiffness: 380, damping: 30, mass: 0.4 });
 
   useEffect(() => {
     const finePointer = window.matchMedia("(pointer: fine)");
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-
-    if (!finePointer.matches || reducedMotion.matches) {
+    if (!finePointer.matches) {
       return;
     }
 
@@ -75,53 +73,51 @@ export function CustomCursor() {
 
   if (!enabled) return null;
 
-  const ringSize = pressed ? 22 : hovered ? 40 : 28;
+  const ringSize = pressed ? 24 : hovered ? 48 : 34;
 
   return (
-    <div
-      aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-[200] overflow-hidden"
-    >
-      {/* Trailing circular ring */}
+    <>
+      {/* Outer smooth trailing circular ring (theme-aware, no blend clipping) */}
       <motion.div
+        aria-hidden="true"
         style={{
           x: ringX,
           y: ringY,
           translateX: "-50%",
           translateY: "-50%",
+          borderColor: hovered ? "var(--accent)" : "var(--cursor-ring)",
+          backgroundColor: hovered ? "var(--cursor-fill)" : "transparent",
         }}
         animate={{
           width: ringSize,
           height: ringSize,
           opacity: visible ? 1 : 0,
-          backgroundColor: hovered
-            ? "rgba(255, 255, 255, 0.14)"
-            : "rgba(255, 255, 255, 0)",
         }}
         transition={{
           width: { type: "spring", stiffness: 360, damping: 28 },
           height: { type: "spring", stiffness: 360, damping: 28 },
           opacity: { duration: 0.15 },
-          backgroundColor: { duration: 0.18 },
         }}
-        className="fixed top-0 left-0 rounded-full border border-white mix-blend-difference"
+        className="pointer-events-none fixed top-0 left-0 z-[9998] rounded-full border-[1.5px] transition-colors duration-150"
       />
 
-      {/* Crisp center circular dot */}
+      {/* Crisp solid center circular dot */}
       <motion.div
+        aria-hidden="true"
         style={{
           x: mouseX,
           y: mouseY,
           translateX: "-50%",
           translateY: "-50%",
+          backgroundColor: hovered ? "var(--accent)" : "var(--cursor-dot)",
         }}
         animate={{
-          scale: pressed ? 0.65 : hovered ? 0.55 : 1,
+          scale: pressed ? 0.7 : hovered ? 0.65 : 1,
           opacity: visible ? 1 : 0,
         }}
-        transition={{ duration: 0.14 }}
-        className="fixed top-0 left-0 h-1.5 w-1.5 rounded-full bg-white mix-blend-difference"
+        transition={{ duration: 0.12 }}
+        className="pointer-events-none fixed top-0 left-0 z-[9999] h-2 w-2 rounded-full"
       />
-    </div>
+    </>
   );
 }

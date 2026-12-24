@@ -21,6 +21,7 @@ import {
   SectionHeader,
   SpotlightCard,
 } from "./MotionPrimitives";
+import { BackgroundBeams } from "./aceternity/BackgroundBeams";
 
 interface SubmitState {
   status: "idle" | "submitting" | "success" | "error";
@@ -131,7 +132,8 @@ export function Contact() {
       id="contact"
       className="relative overflow-hidden border-b border-border bg-background py-20 sm:py-24"
     >
-      {/* Ambient subtle radial glow behind contact grid */}
+      {/* Subtle Aceternity BackgroundBeams + ambient radial glow */}
+      <BackgroundBeams className="opacity-45" />
       <div
         aria-hidden="true"
         className="pointer-events-none absolute right-[10%] bottom-0 h-80 w-96 rounded-full bg-[radial-gradient(ellipse,rgba(59,130,246,0.08),transparent_70%)] blur-2xl"

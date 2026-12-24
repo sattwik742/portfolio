@@ -20,6 +20,10 @@ import { useState } from "react";
 import { CopyButton } from "./CopyButton";
 import { GitHubIcon, LinkedInIcon } from "./Icons";
 import { BlueprintCrosshair, SpotlightCard } from "./MotionPrimitives";
+import { BackgroundBeams } from "./aceternity/BackgroundBeams";
+import { MovingBorderShell } from "./aceternity/MovingBorderShell";
+import { Spotlight } from "./aceternity/Spotlight";
+import { TextGenerateEffect } from "./aceternity/TextGenerateEffect";
 
 type WorkbenchTab = "overview" | "stack" | "credentials";
 
@@ -45,11 +49,13 @@ export function Hero() {
       id="about"
       className="relative overflow-hidden border-b border-border"
     >
-      {/* Next.js-inspired radial spotlight beam + hairline grid */}
+      {/* Aceternity Spotlight + BackgroundBeams + hairline grid */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-hairline-grid grid-mask-radial"
       />
+      <Spotlight className="-top-40 left-0 md:-top-24 md:left-48" />
+      <BackgroundBeams className="opacity-70" />
       <div
         aria-hidden="true"
         style={{
@@ -120,18 +126,10 @@ export function Hero() {
             <span>MCA &apos;27 · KIIT</span>
           </motion.p>
 
-          <motion.p
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{
-              duration: 0.48,
-              delay: 0.16,
-              ease: [0.22, 1, 0.36, 1],
-            }}
+          <TextGenerateEffect
+            words={PROFILE.summary}
             className="mx-auto mt-6 max-w-2xl text-[15px] leading-[1.75] text-muted sm:text-[17px]"
-          >
-            {PROFILE.summary}
-          </motion.p>
+          />
 
           {/* Primary CTAs */}
           <motion.div
@@ -232,8 +230,8 @@ export function Hero() {
           <BlueprintCrosshair className="absolute -bottom-[6px] -left-[6px] z-30" />
           <BlueprintCrosshair className="absolute -right-[6px] -bottom-[6px] z-30" />
 
-          {/* Outer double-bezel shell */}
-          <div className="bezel-shell card-rim rounded-[1.35rem] border border-border-strong/65 p-2">
+          {/* Outer Aceternity MovingBorder luminous double-bezel shell */}
+          <MovingBorderShell className="bezel-shell p-2">
             <SpotlightCard
               rim={false}
               className="overflow-hidden rounded-[1rem] border-border bg-panel"
@@ -493,7 +491,7 @@ export function Hero() {
                 </a>
               </div>
             </SpotlightCard>
-          </div>
+          </MovingBorderShell>
         </motion.div>
       </div>
 

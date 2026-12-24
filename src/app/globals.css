@@ -47,6 +47,12 @@
   --grain-opacity: 0.014;
   --chrome-dot: #d4d4d8;
   --error-text: #dc2626;
+  --cursor-ring: rgba(10, 10, 10, 0.7);
+  --cursor-fill: rgba(37, 99, 235, 0.08);
+  --cursor-dot: #0a0a0a;
+  --beam-stroke: rgba(37, 99, 235, 0.16);
+  --spotlight-fill: rgba(37, 99, 235, 0.11);
+  --meteor-color: rgba(10, 10, 10, 0.35);
   color-scheme: light;
 }
 
@@ -95,6 +101,12 @@
   --grain-opacity: 0.024;
   --chrome-dot: #3f3f46;
   --error-text: #fca5a5;
+  --cursor-ring: rgba(237, 237, 237, 0.72);
+  --cursor-fill: rgba(96, 165, 250, 0.12);
+  --cursor-dot: #ffffff;
+  --beam-stroke: rgba(96, 165, 250, 0.24);
+  --spotlight-fill: rgba(255, 255, 255, 0.16);
+  --meteor-color: rgba(255, 255, 255, 0.55);
   color-scheme: dark;
 }
 
@@ -333,6 +345,55 @@
   left: 140%;
 }
 
+@keyframes meteor-fall {
+  0% {
+    transform: rotate(215deg) translateX(0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.9;
+  }
+  70% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: rotate(215deg) translateX(-420px);
+    opacity: 0;
+  }
+}
+
+.animate-meteor {
+  animation: meteor-fall 5.5s linear infinite;
+}
+
+@keyframes border-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-border-spin {
+  animation: border-spin 8s linear infinite;
+}
+
+@keyframes spotlight-sweep {
+  0% {
+    opacity: 0;
+    transform: translate(-55%, -50%) scale(0.75);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-45%, -38%) scale(1);
+  }
+}
+
+.animate-spotlight {
+  animation: spotlight-sweep 1.6s ease 0.2s 1 forwards;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -342,8 +403,16 @@
     transition: none;
   }
 
-  .live-dot-ring {
+  .live-dot-ring,
+  .animate-meteor,
+  .animate-border-spin,
+  .animate-spotlight {
     animation: none;
+  }
+
+  .animate-spotlight {
+    opacity: 1;
+    transform: translate(-45%, -38%) scale(1);
   }
 
   .spotlight-card::before,

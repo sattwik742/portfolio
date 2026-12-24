@@ -9,6 +9,7 @@ import {
   SectionHeader,
   SpotlightCard,
 } from "./MotionPrimitives";
+import { TracingBeam } from "./aceternity/TracingBeam";
 
 export function Education() {
   return (
@@ -24,13 +25,7 @@ export function Education() {
           description="Structured progression across computer applications, core engineering fundamentals, and quantitative problem solving."
         />
 
-        <div className="relative">
-          {/* Vertical hairline timeline rail */}
-          <div
-            aria-hidden="true"
-            className="absolute top-3 bottom-3 left-[15px] hidden w-px bg-gradient-to-b from-border-strong via-border to-transparent sm:block"
-          />
-
+        <TracingBeam>
           <div className="space-y-4">
             {EDUCATION.map((item, idx) => (
               <Reveal key={item.id} delay={idx * 0.06}>
@@ -120,7 +115,7 @@ export function Education() {
               </Reveal>
             ))}
           </div>
-        </div>
+        </TracingBeam>
       </div>
 
       <div className="pointer-events-none mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">

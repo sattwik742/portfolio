@@ -15,6 +15,7 @@ import {
   SectionHeader,
   SpotlightCard,
 } from "./MotionPrimitives";
+import { Meteors } from "./aceternity/Meteors";
 
 export function Projects() {
   return (
@@ -116,6 +117,7 @@ export function Projects() {
                       aria-hidden="true"
                       className="pointer-events-none absolute inset-0 bg-dot-grid opacity-55"
                     />
+                    <Meteors className="opacity-70" />
                     <div
                       aria-hidden="true"
                       className="pointer-events-none absolute -top-24 -right-24 h-64 w-64 rounded-full bg-[radial-gradient(circle,rgba(34,197,94,0.12),transparent_70%)] blur-xl"
