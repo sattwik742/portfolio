@@ -9,6 +9,7 @@ import { ThemeToggle } from "./ThemeToggle";
 
 export function Navbar() {
   const [activeId, setActiveId] = useState<string>("about");
+  const [hoveredId, setHoveredId] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const { scrollYProgress } = useScroll();
@@ -64,159 +65,98 @@ export function Navbar() {
   }, [mobileOpen]);
 
   return (
-    <header
-      style={{ backgroundColor: "var(--nav-bg)" }}
-      className="sticky top-0 z-50 border-b border-border/80 backdrop-blur-xl"
-    >
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        {/* Brand monogram mark */}
-        <a
-          href="#about"
-          onClick={() => setActiveId("about")}
-          className="group flex items-center gap-2.5 rounded-md focus-visible:outline-none"
-          aria-label={`${PROFILE.name} — back to top`}
+    <header className="pointer-events-none fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-6 sm:pt-4">
+      <div className="mx-auto max-w-5xl">
+        {/* Floating glassmorphic navigation capsule */}
+        <motion.div
+          initial={{ opacity: 0, y: -12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+          style={{
+            backgroundColor: "var(--nav-bg)",
+            boxShadow: "var(--nav-shadow)",
+          }}
+          className="pointer-events-auto relative overflow-hidden rounded-full border border-border/90 backdrop-blur-2xl backdrop-saturate-150 transition-[border-color,background-color] duration-300 hover:border-border-strong/90"
         >
-          <span className="inset-highlight flex h-8 w-8 items-center justify-center rounded-lg border border-border-strong bg-surface-elevated font-display text-xs font-bold tracking-tight text-foreground transition-colors group-hover:border-foreground/40">
-            {PROFILE.initials}
-          </span>
-          <span className="hidden font-display text-[15px] font-semibold tracking-tight text-foreground sm:inline">
-            Sattwik<span className="text-subtle">.dev</span>
-          </span>
-        </a>
-
-        {/* Desktop navigation */}
-        <nav aria-label="Primary navigation" className="hidden md:block">
-          <ul className="flex items-center gap-0.5 rounded-full border border-border bg-surface/90 p-1">
-            {NAV_ITEMS.map((item) => {
-              const isActive = activeId === item.id;
-              return (
-                <li key={item.id}>
-                  <a
-                    href={item.href}
-                    onClick={() => setActiveId(item.id)}
-                    aria-current={isActive ? "true" : undefined}
-                    className={`relative inline-flex items-center rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors ${
-                      isActive
-                        ? "text-foreground"
-                        : "text-muted hover:text-foreground"
-                    }`}
-                  >
-                    {isActive && (
-                      <motion.span
-                        layoutId="active-nav-pill"
-                        transition={{
-                          type: "spring",
-                          stiffness: 420,
-                          damping: 34,
-                        }}
-                        className="inset-highlight absolute inset-0 rounded-full border border-border-strong bg-surface-elevated"
-                      />
-                    )}
-                    <span className="relative z-10">{item.label}</span>
-                  </a>
-                </li>
-              );
-            })}
-          </ul>
-        </nav>
-
-        {/* Theme toggle, social actions, CTA & mobile trigger */}
-        <div className="flex items-center gap-2">
-          <ThemeToggle />
-          <a
-            href={PROFILE.githubUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="GitHub profile"
-            className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-border bg-surface text-muted transition-colors hover:border-border-strong hover:bg-surface-elevated hover:text-foreground"
-          >
-            <GitHubIcon className="h-3.5 w-3.5" />
-          </a>
-          <a
-            href={PROFILE.linkedinUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="LinkedIn profile"
-            className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-border bg-surface text-muted transition-colors hover:border-border-strong hover:bg-surface-elevated hover:text-foreground"
-          >
-            <LinkedInIcon className="h-3.5 w-3.5" />
-          </a>
-          <a
-            href="#contact"
-            className="hidden h-8 items-center rounded-full bg-foreground px-3.5 text-xs font-medium text-background transition-opacity hover:opacity-90 lg:inline-flex"
-          >
-            Hire Me
-          </a>
-          <button
-            type="button"
-            onClick={() => setMobileOpen((prev) => !prev)}
-            aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
-            aria-expanded={mobileOpen}
-            aria-controls="mobile-nav-drawer"
-            className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-border bg-surface text-foreground transition-colors hover:border-border-strong md:hidden"
-          >
-            {mobileOpen ? (
-              <X className="h-4 w-4" aria-hidden="true" />
-            ) : (
-              <Menu className="h-4 w-4" aria-hidden="true" />
-            )}
-          </button>
-        </div>
-      </div>
-
-      {/* Razor-thin scroll progress hairline */}
-      <motion.div
-        aria-hidden="true"
-        style={{ scaleX: smoothProgress }}
-        className="pointer-events-none h-px origin-left bg-gradient-to-r from-border-strong via-foreground to-accent-soft opacity-75"
-      />
-
-      {/* Mobile navigation drawer */}
-      <AnimatePresence>
-        {mobileOpen && (
-          <motion.div
-            id="mobile-nav-drawer"
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-            className="overflow-hidden border-t border-border bg-background/95 backdrop-blur-xl md:hidden"
-          >
-            <nav aria-label="Mobile navigation" className="px-4 py-4">
-              <div className="mb-3 flex items-center gap-3 rounded-xl border border-border bg-surface p-3">
-                <span className="flex h-10 w-10 items-center justify-center rounded-lg border border-border-strong bg-surface-elevated font-display text-xs font-bold text-foreground">
-                  {PROFILE.initials}
+          <div className="flex h-14 items-center justify-between px-3 sm:px-4">
+            {/* Upgraded uppercase brand mark: emblem + SATTWIK. */}
+            <a
+              href="#about"
+              onClick={() => setActiveId("about")}
+              aria-label={`${PROFILE.name} — back to top`}
+              className="group flex items-center gap-2.5 rounded-full pr-2 focus-visible:outline-none"
+            >
+              <motion.span
+                whileHover={{ rotate: -6, scale: 1.06 }}
+                whileTap={{ scale: 0.94 }}
+                transition={{ type: "spring", stiffness: 450, damping: 24 }}
+                className="relative flex h-8 w-8 items-center justify-center overflow-hidden rounded-full bg-foreground font-display text-[11px] font-bold tracking-[0.04em] text-background shadow-sm"
+              >
+                <span className="relative z-10">{PROFILE.initials}</span>
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/20 to-white/35 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                />
+              </motion.span>
+              <span className="font-display text-[15px] font-bold tracking-[0.14em] text-foreground uppercase transition-all duration-300 group-hover:tracking-[0.18em]">
+                SATTWIK
+                <span className="inline-block text-accent transition-transform duration-300 group-hover:scale-125">
+                  .
                 </span>
-                <div>
-                  <p className="font-display text-sm font-semibold text-foreground">
-                    {PROFILE.name}
-                  </p>
-                  <p className="font-mono text-[11px] text-subtle">
-                    MCA · KIIT · Kolkata
-                  </p>
-                </div>
-              </div>
-              <ul className="flex flex-col gap-1">
+              </span>
+            </a>
+
+            {/* Desktop navigation with sliding hover + active pills */}
+            <nav
+              aria-label="Primary navigation"
+              className="hidden md:block"
+              onMouseLeave={() => setHoveredId(null)}
+            >
+              <ul className="flex items-center gap-0.5">
                 {NAV_ITEMS.map((item) => {
                   const isActive = activeId === item.id;
+                  const isHovered = hoveredId === item.id;
                   return (
                     <li key={item.id}>
                       <a
                         href={item.href}
-                        onClick={() => {
-                          setActiveId(item.id);
-                          setMobileOpen(false);
-                        }}
+                        onClick={() => setActiveId(item.id)}
+                        onMouseEnter={() => setHoveredId(item.id)}
                         aria-current={isActive ? "true" : undefined}
-                        className={`flex items-center justify-between rounded-lg border px-3.5 py-2.5 text-sm font-medium transition-colors ${
-                          isActive
-                            ? "border-border-strong bg-surface-elevated text-foreground"
-                            : "border-transparent text-muted hover:bg-surface hover:text-foreground"
+                        className={`relative inline-flex items-center rounded-full px-3 py-1.5 text-xs font-medium transition-colors duration-200 ${
+                          isActive || isHovered
+                            ? "text-foreground"
+                            : "text-muted"
                         }`}
                       >
-                        <span>{item.label}</span>
-                        <span className="font-mono text-[11px] text-subtle">
-                          #{item.id}
+                        {/* Active section pill */}
+                        {isActive && (
+                          <motion.span
+                            layoutId="active-nav-pill"
+                            transition={{
+                              type: "spring",
+                              stiffness: 420,
+                              damping: 32,
+                            }}
+                            className="inset-highlight absolute inset-0 rounded-full border border-border-strong bg-surface-elevated"
+                          />
+                        )}
+
+                        {/* Sliding hover highlight pill */}
+                        {isHovered && !isActive && (
+                          <motion.span
+                            layoutId="hover-nav-pill"
+                            transition={{
+                              type: "spring",
+                              stiffness: 460,
+                              damping: 34,
+                            }}
+                            className="absolute inset-0 rounded-full bg-surface-elevated/75"
+                          />
+                        )}
+
+                        <span className="relative z-10 transition-transform duration-200 hover:-translate-y-px">
+                          {item.label}
                         </span>
                       </a>
                     </li>
@@ -224,9 +164,124 @@ export function Navbar() {
                 })}
               </ul>
             </nav>
-          </motion.div>
-        )}
-      </AnimatePresence>
+
+            {/* Theme toggle, social icons, CTA & mobile trigger */}
+            <div className="flex items-center gap-1.5">
+              <div className="transition-transform duration-200 hover:-translate-y-0.5 active:scale-95">
+                <ThemeToggle />
+              </div>
+              <a
+                href={PROFILE.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitHub profile"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-border bg-surface/80 text-muted transition-all duration-200 hover:-translate-y-0.5 hover:border-border-strong hover:bg-surface-elevated hover:text-foreground active:scale-95"
+              >
+                <GitHubIcon className="h-3.5 w-3.5" />
+              </a>
+              <a
+                href={PROFILE.linkedinUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn profile"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-border bg-surface/80 text-muted transition-all duration-200 hover:-translate-y-0.5 hover:border-border-strong hover:bg-surface-elevated hover:text-foreground active:scale-95"
+              >
+                <LinkedInIcon className="h-3.5 w-3.5" />
+              </a>
+              <a
+                href="#contact"
+                className="btn-sheen hidden h-8 items-center rounded-full bg-foreground px-3.5 font-display text-[11px] font-semibold tracking-[0.06em] text-background uppercase transition-all duration-200 hover:-translate-y-0.5 hover:opacity-90 active:scale-95 lg:inline-flex"
+              >
+                Hire Me
+              </a>
+              <button
+                type="button"
+                onClick={() => setMobileOpen((prev) => !prev)}
+                aria-label={
+                  mobileOpen ? "Close navigation menu" : "Open navigation menu"
+                }
+                aria-expanded={mobileOpen}
+                aria-controls="mobile-nav-drawer"
+                className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-border bg-surface/80 text-foreground transition-all duration-200 hover:border-border-strong active:scale-95 md:hidden"
+              >
+                {mobileOpen ? (
+                  <X className="h-4 w-4" aria-hidden="true" />
+                ) : (
+                  <Menu className="h-4 w-4" aria-hidden="true" />
+                )}
+              </button>
+            </div>
+          </div>
+
+          {/* Razor-thin scroll progress hairline along capsule bottom edge */}
+          <motion.div
+            aria-hidden="true"
+            style={{ scaleX: smoothProgress }}
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-[1.5px] origin-left bg-gradient-to-r from-border-strong via-foreground to-accent opacity-85"
+          />
+        </motion.div>
+
+        {/* Floating mobile navigation drawer */}
+        <AnimatePresence>
+          {mobileOpen && (
+            <motion.div
+              id="mobile-nav-drawer"
+              initial={{ opacity: 0, y: -8, scale: 0.98 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -8, scale: 0.98 }}
+              transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+              style={{
+                backgroundColor: "var(--nav-bg)",
+                boxShadow: "var(--nav-shadow)",
+              }}
+              className="pointer-events-auto mt-2 overflow-hidden rounded-2xl border border-border/90 backdrop-blur-2xl backdrop-saturate-150 md:hidden"
+            >
+              <nav aria-label="Mobile navigation" className="p-3">
+                <div className="mb-2.5 flex items-center gap-3 rounded-xl border border-border/80 bg-surface/75 p-3">
+                  <span className="flex h-9 w-9 items-center justify-center rounded-full bg-foreground font-display text-[11px] font-bold tracking-[0.04em] text-background">
+                    {PROFILE.initials}
+                  </span>
+                  <div>
+                    <p className="font-display text-sm font-bold tracking-[0.08em] text-foreground uppercase">
+                      SATTWIK<span className="text-accent">.</span>
+                    </p>
+                    <p className="font-mono text-[11px] text-subtle">
+                      MCA · KIIT · Kolkata
+                    </p>
+                  </div>
+                </div>
+                <ul className="flex flex-col gap-1">
+                  {NAV_ITEMS.map((item) => {
+                    const isActive = activeId === item.id;
+                    return (
+                      <li key={item.id}>
+                        <a
+                          href={item.href}
+                          onClick={() => {
+                            setActiveId(item.id);
+                            setMobileOpen(false);
+                          }}
+                          aria-current={isActive ? "true" : undefined}
+                          className={`flex items-center justify-between rounded-xl border px-3.5 py-2.5 text-sm font-medium transition-all duration-200 ${
+                            isActive
+                              ? "border-border-strong bg-surface-elevated text-foreground"
+                              : "border-transparent text-muted hover:translate-x-0.5 hover:bg-surface-elevated/60 hover:text-foreground"
+                          }`}
+                        >
+                          <span>{item.label}</span>
+                          <span className="font-mono text-[11px] text-subtle">
+                            #{item.id}
+                          </span>
+                        </a>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </nav>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
     </header>
   );
 }

@@ -67,7 +67,7 @@ export function Hero() {
         className="pointer-events-none absolute top-12 left-1/2 h-64 w-[44rem] -translate-x-1/2 rounded-full blur-3xl"
       />
 
-      <div className="relative mx-auto max-w-6xl px-4 pt-16 pb-16 sm:px-6 sm:pt-24 sm:pb-24 lg:px-8 lg:pt-28 lg:pb-24">
+      <div className="relative mx-auto max-w-6xl px-4 pt-28 pb-16 sm:px-6 sm:pt-32 sm:pb-24 lg:px-8 lg:pt-36 lg:pb-24">
         {/* Centered monumental typographic header */}
         <div className="mx-auto max-w-4xl text-center">
           <motion.div
