@@ -2,6 +2,7 @@
 
 import type { ComponentType, MouseEvent } from "react";
 import {
+  ArrowDownRight,
   BarChart3,
   Code2,
   Cpu,
@@ -46,12 +47,25 @@ export function Skills() {
       />
 
       <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <SectionHeader
-          index="02"
-          eyebrow="Skills"
-          title="Technical stack & CS fundamentals"
-          description="Languages, relational data tooling, analytics workflows, and core computer science subjects."
-        />
+        <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+          <SectionHeader
+            index="02"
+            eyebrow="Skills"
+            title="Technical stack & CS fundamentals"
+            description="Languages, relational data tooling, analytics workflows, and core computer science subjects."
+          />
+          <a
+            href="#leetcode"
+            className="mb-12 inline-flex w-fit shrink-0 items-center gap-1.5 rounded-full border border-border bg-surface px-3.5 py-1.5 font-mono text-[11px] text-muted transition-colors hover:border-border-strong hover:text-foreground"
+          >
+            <span
+              className="h-1.5 w-1.5 rounded-full bg-success"
+              aria-hidden="true"
+            />
+            <span>Live LeetCode Progress</span>
+            <ArrowDownRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </a>
+        </div>
 
         {/* Hairline 1px-border bento grid with per-cell spotlight */}
         <Reveal>

@@ -15,6 +15,18 @@ export interface LeetCodeSubmission {
   lang: string;
 }
 
+export interface LeetCodeTopicStat {
+  tagName: string;
+  tagSlug: string;
+  problemsSolved: number;
+  level: "Fundamental" | "Intermediate" | "Advanced";
+}
+
+export interface LeetCodeLanguageStat {
+  languageName: string;
+  problemsSolved: number;
+}
+
 export interface LeetCodeDashboardData {
   username: string;
   profileUrl: string;
@@ -25,6 +37,8 @@ export interface LeetCodeDashboardData {
   solvedTotal: number;
   questionsTotal: number;
   breakdown: LeetCodeDifficultyStat[];
+  languages: LeetCodeLanguageStat[];
+  topics: LeetCodeTopicStat[];
   submissionCalendar: Record<string, number>;
   recentSubmissions: LeetCodeSubmission[];
   fetchedAt: string;
@@ -55,6 +69,27 @@ const LEETCODE_QUERY = `
         totalActiveDays
         submissionCalendar
       }
+      tagProblemCounts {
+        fundamental {
+          tagName
+          tagSlug
+          problemsSolved
+        }
+        intermediate {
+          tagName
+          tagSlug
+          problemsSolved
+        }
+        advanced {
+          tagName
+          tagSlug
+          problemsSolved
+        }
+      }
+      languageProblemCount {
+        languageName
+        problemsSolved
+      }
     }
     recentAcSubmissionList(username: $username, limit: 6) {
       id
@@ -83,6 +118,27 @@ interface GraphQLResponse {
         totalActiveDays?: number;
         submissionCalendar?: string;
       };
+      tagProblemCounts?: {
+        fundamental?: {
+          tagName?: string;
+          tagSlug?: string;
+          problemsSolved?: number;
+        }[];
+        intermediate?: {
+          tagName?: string;
+          tagSlug?: string;
+          problemsSolved?: number;
+        }[];
+        advanced?: {
+          tagName?: string;
+          tagSlug?: string;
+          problemsSolved?: number;
+        }[];
+      };
+      languageProblemCount?: {
+        languageName?: string;
+        problemsSolved?: number;
+      }[];
     } | null;
     recentAcSubmissionList?: {
       id?: string;
@@ -219,6 +275,45 @@ export async function GET() {
         lang: s.lang || "code",
       }));
 
+    const languages: LeetCodeLanguageStat[] = (
+      matchedUser.languageProblemCount ?? []
+    )
+      .filter(
+        (l): l is { languageName: string; problemsSolved: number } =>
+          Boolean(l.languageName) && typeof l.problemsSolved === "number"
+      )
+      .sort((a, b) => b.problemsSolved - a.problemsSolved);
+
+    const mapTopics = (
+      items:
+        | {
+            tagName?: string;
+            tagSlug?: string;
+            problemsSolved?: number;
+          }[]
+        | undefined,
+      level: LeetCodeTopicStat["level"]
+    ): LeetCodeTopicStat[] =>
+      (items ?? [])
+        .filter(
+          (t): t is { tagName: string; tagSlug: string; problemsSolved: number } =>
+            Boolean(t.tagName && t.tagSlug) &&
+            typeof t.problemsSolved === "number" &&
+            t.problemsSolved > 0
+        )
+        .map((t) => ({
+          tagName: t.tagName,
+          tagSlug: t.tagSlug,
+          problemsSolved: t.problemsSolved,
+          level,
+        }));
+
+    const topics: LeetCodeTopicStat[] = [
+      ...mapTopics(matchedUser.tagProblemCounts?.fundamental, "Fundamental"),
+      ...mapTopics(matchedUser.tagProblemCounts?.intermediate, "Intermediate"),
+      ...mapTopics(matchedUser.tagProblemCounts?.advanced, "Advanced"),
+    ].sort((a, b) => b.problemsSolved - a.problemsSolved);
+
     const rankingRaw = matchedUser.profile?.ranking;
     const payload: LeetCodeDashboardData = {
       username: matchedUser.username,
@@ -231,6 +326,8 @@ export async function GET() {
       solvedTotal: solvedMap.get("All") ?? 0,
       questionsTotal: totalMap.get("All") ?? 0,
       breakdown,
+      languages,
+      topics,
       submissionCalendar,
       recentSubmissions,
       fetchedAt: new Date().toISOString(),
