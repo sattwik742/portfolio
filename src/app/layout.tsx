@@ -1,3 +1,4 @@
+import { CustomCursor } from "@/components/CustomCursor";
 import { MotionProvider } from "@/components/MotionPrimitives";
 import { PROFILE, SITE_URL, buildPersonJsonLd } from "@/data/portfolio";
 import type { Metadata, Viewport } from "next";
@@ -133,7 +134,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c"),
           }}
         />
-        <MotionProvider>{children}</MotionProvider>
+        <MotionProvider>
+          <CustomCursor />
+          {children}
+        </MotionProvider>
       </body>
     </html>
   );

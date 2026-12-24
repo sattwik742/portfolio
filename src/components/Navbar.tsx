@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
-import { Menu, X } from "lucide-react";
+import { AnimatePresence, motion } from "framer-motion";
+import { Download, Menu, X } from "lucide-react";
 import { NAV_ITEMS, PROFILE } from "@/data/portfolio";
 import { GitHubIcon, LinkedInIcon } from "./Icons";
 import { ThemeToggle } from "./ThemeToggle";
@@ -11,13 +11,6 @@ export function Navbar() {
   const [activeId, setActiveId] = useState<string>("about");
   const [hoveredId, setHoveredId] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
-
-  const { scrollYProgress } = useScroll();
-  const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 240,
-    damping: 32,
-    restDelta: 0.001,
-  });
 
   useEffect(() => {
     const sections = NAV_ITEMS.map((item) =>
@@ -66,7 +59,7 @@ export function Navbar() {
 
   return (
     <header className="pointer-events-none fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-6 sm:pt-4">
-      <div className="mx-auto max-w-5xl">
+      <div className="mx-auto max-w-6xl">
         {/* Floating glassmorphic navigation capsule */}
         <motion.div
           initial={{ opacity: 0, y: -12 }}
@@ -78,13 +71,13 @@ export function Navbar() {
           }}
           className="pointer-events-auto relative overflow-hidden rounded-full border border-border/90 backdrop-blur-2xl backdrop-saturate-150 transition-[border-color,background-color] duration-300 hover:border-border-strong/90"
         >
-          <div className="flex h-14 items-center justify-between px-3 sm:px-4">
+          <div className="flex h-14 items-center justify-between gap-3 px-3 sm:px-4">
             {/* Upgraded uppercase brand mark: emblem + SATTWIK. */}
             <a
               href="#about"
               onClick={() => setActiveId("about")}
               aria-label={`${PROFILE.name} — back to top`}
-              className="group flex items-center gap-2.5 rounded-full pr-2 focus-visible:outline-none"
+              className="group flex shrink-0 items-center gap-2.5 rounded-full pr-1 focus-visible:outline-none"
             >
               <motion.span
                 whileHover={{ rotate: -6, scale: 1.06 }}
@@ -123,13 +116,12 @@ export function Navbar() {
                         onClick={() => setActiveId(item.id)}
                         onMouseEnter={() => setHoveredId(item.id)}
                         aria-current={isActive ? "true" : undefined}
-                        className={`relative inline-flex items-center rounded-full px-3 py-1.5 text-xs font-medium transition-colors duration-200 ${
+                        className={`relative inline-flex items-center rounded-full px-3 py-1.5 text-xs font-medium whitespace-nowrap transition-colors duration-200 ${
                           isActive || isHovered
                             ? "text-foreground"
                             : "text-muted"
                         }`}
                       >
-                        {/* Active section pill */}
                         {isActive && (
                           <motion.span
                             layoutId="active-nav-pill"
@@ -142,7 +134,6 @@ export function Navbar() {
                           />
                         )}
 
-                        {/* Sliding hover highlight pill */}
                         {isHovered && !isActive && (
                           <motion.span
                             layoutId="hover-nav-pill"
@@ -165,8 +156,8 @@ export function Navbar() {
               </ul>
             </nav>
 
-            {/* Theme toggle, social icons, CTA & mobile trigger */}
-            <div className="flex items-center gap-1.5">
+            {/* Theme toggle, social icons, Download Resume & mobile trigger */}
+            <div className="flex shrink-0 items-center gap-1.5">
               <div className="transition-transform duration-200 hover:-translate-y-0.5 active:scale-95">
                 <ThemeToggle />
               </div>
@@ -189,10 +180,12 @@ export function Navbar() {
                 <LinkedInIcon className="h-3.5 w-3.5" />
               </a>
               <a
-                href="#contact"
-                className="btn-sheen hidden h-8 items-center rounded-full bg-foreground px-3.5 font-display text-[11px] font-semibold tracking-[0.06em] text-background uppercase transition-all duration-200 hover:-translate-y-0.5 hover:opacity-90 active:scale-95 lg:inline-flex"
+                href={PROFILE.resumeUrl}
+                download="Sattwik_Sinha_Mahapatra_Resume.pdf"
+                className="btn-sheen hidden h-8 shrink-0 items-center gap-1.5 rounded-full bg-foreground px-3.5 font-display text-[11px] font-semibold tracking-[0.04em] whitespace-nowrap text-background transition-all duration-200 hover:-translate-y-0.5 hover:opacity-90 active:scale-95 lg:inline-flex"
               >
-                Hire Me
+                <Download className="h-3 w-3" aria-hidden="true" />
+                <span>Download Resume</span>
               </a>
               <button
                 type="button"
@@ -212,13 +205,6 @@ export function Navbar() {
               </button>
             </div>
           </div>
-
-          {/* Razor-thin scroll progress hairline along capsule bottom edge */}
-          <motion.div
-            aria-hidden="true"
-            style={{ scaleX: smoothProgress }}
-            className="pointer-events-none absolute inset-x-0 bottom-0 h-[1.5px] origin-left bg-gradient-to-r from-border-strong via-foreground to-accent opacity-85"
-          />
         </motion.div>
 
         {/* Floating mobile navigation drawer */}
@@ -237,17 +223,19 @@ export function Navbar() {
               className="pointer-events-auto mt-2 overflow-hidden rounded-2xl border border-border/90 backdrop-blur-2xl backdrop-saturate-150 md:hidden"
             >
               <nav aria-label="Mobile navigation" className="p-3">
-                <div className="mb-2.5 flex items-center gap-3 rounded-xl border border-border/80 bg-surface/75 p-3">
-                  <span className="flex h-9 w-9 items-center justify-center rounded-full bg-foreground font-display text-[11px] font-bold tracking-[0.04em] text-background">
-                    {PROFILE.initials}
-                  </span>
-                  <div>
-                    <p className="font-display text-sm font-bold tracking-[0.08em] text-foreground uppercase">
-                      SATTWIK<span className="text-accent">.</span>
-                    </p>
-                    <p className="font-mono text-[11px] text-subtle">
-                      MCA · KIIT · Kolkata
-                    </p>
+                <div className="mb-2.5 flex items-center justify-between gap-3 rounded-xl border border-border/80 bg-surface/75 p-3">
+                  <div className="flex items-center gap-3">
+                    <span className="flex h-9 w-9 items-center justify-center rounded-full bg-foreground font-display text-[11px] font-bold tracking-[0.04em] text-background">
+                      {PROFILE.initials}
+                    </span>
+                    <div>
+                      <p className="font-display text-sm font-bold tracking-[0.08em] text-foreground uppercase">
+                        SATTWIK<span className="text-accent">.</span>
+                      </p>
+                      <p className="font-mono text-[11px] text-subtle">
+                        MCA · KIIT · Kolkata
+                      </p>
+                    </div>
                   </div>
                 </div>
                 <ul className="flex flex-col gap-1">
@@ -277,6 +265,15 @@ export function Navbar() {
                     );
                   })}
                 </ul>
+                <a
+                  href={PROFILE.resumeUrl}
+                  download="Sattwik_Sinha_Mahapatra_Resume.pdf"
+                  onClick={() => setMobileOpen(false)}
+                  className="mt-2.5 flex h-10 w-full items-center justify-center gap-2 rounded-xl bg-foreground font-display text-xs font-semibold tracking-[0.04em] text-background transition-opacity hover:opacity-90"
+                >
+                  <Download className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>Download Resume</span>
+                </a>
               </nav>
             </motion.div>
           )}

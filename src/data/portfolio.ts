@@ -71,6 +71,7 @@ export const PROFILE = {
   headline: "Building reliable software, structured data systems & crisp web experiences.",
   location: "Kolkata, West Bengal, India",
   email: "sattwik211@gmail.com",
+  resumeUrl: "/resume.pdf",
   phone: "+91-6289073480",
   phoneHref: "tel:+916289073480",
   availability: "Open to Internships & Entry-Level Roles",
