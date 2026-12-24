@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Image from "next/image";
 import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { NAV_ITEMS, PROFILE } from "@/data/portfolio";
@@ -66,22 +65,15 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-50 border-b border-border/80 bg-black/75 backdrop-blur-xl">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        {/* Brand avatar + wordmark */}
+        {/* Brand monogram mark */}
         <a
           href="#about"
           onClick={() => setActiveId("about")}
-          className="group flex items-center gap-2.5 rounded-full focus-visible:outline-none"
+          className="group flex items-center gap-2.5 rounded-md focus-visible:outline-none"
           aria-label={`${PROFILE.name} — back to top`}
         >
-          <span className="relative flex h-8 w-8 overflow-hidden rounded-full border border-border-strong bg-surface-elevated ring-1 ring-white/5 transition-transform duration-300 group-hover:scale-105">
-            <Image
-              src={PROFILE.avatarUrl}
-              alt={PROFILE.name}
-              width={32}
-              height={32}
-              className="h-full w-full object-cover object-top"
-              priority
-            />
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-border-strong bg-surface-elevated font-mono text-xs font-semibold tracking-tight text-foreground shadow-[0_1px_0_0_rgba(255,255,255,0.08)_inset] transition-colors group-hover:border-white/30">
+            {PROFILE.initials}
           </span>
           <span className="hidden text-sm font-medium tracking-tight text-foreground sm:inline">
             Sattwik<span className="text-subtle">.dev</span>
@@ -187,14 +179,8 @@ export function Navbar() {
           >
             <nav aria-label="Mobile navigation" className="px-4 py-4">
               <div className="mb-3 flex items-center gap-3 rounded-xl border border-border bg-surface p-3">
-                <span className="relative h-10 w-10 overflow-hidden rounded-full border border-border-strong">
-                  <Image
-                    src={PROFILE.avatarUrl}
-                    alt={PROFILE.name}
-                    width={40}
-                    height={40}
-                    className="h-full w-full object-cover object-top"
-                  />
+                <span className="flex h-10 w-10 items-center justify-center rounded-lg border border-border-strong bg-surface-elevated font-mono text-xs font-semibold text-foreground">
+                  {PROFILE.initials}
                 </span>
                 <div>
                   <p className="text-sm font-medium text-foreground">

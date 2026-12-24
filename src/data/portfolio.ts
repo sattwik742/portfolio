@@ -67,8 +67,6 @@ export const SITE_URL =
 export const PROFILE = {
   name: "Sattwik Sinha Mahapatra",
   initials: "SS",
-  profileImageUrl: "/profile.jpg",
-  avatarUrl: "/avatar.jpg",
   role: "MCA Student & Aspiring Software / Data Engineer",
   headline: "Building reliable software, structured data systems & crisp web experiences.",
   location: "Kolkata, West Bengal, India",
@@ -296,7 +294,6 @@ export function buildPersonJsonLd() {
     "@type": "Person",
     name: PROFILE.name,
     url: SITE_URL,
-    image: `${SITE_URL}${PROFILE.profileImageUrl}`,
     email: `mailto:${PROFILE.email}`,
     telephone: PROFILE.phone,
     jobTitle: "MCA Student",
