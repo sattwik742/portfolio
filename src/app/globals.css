@@ -1,0 +1,226 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: #000000;
+  --color-surface: #0a0a0a;
+  --color-surface-elevated: #111111;
+  --color-surface-hover: #161616;
+  --color-border: #222222;
+  --color-border-strong: #3f3f46;
+  --color-foreground: #ededed;
+  --color-muted: #a1a1aa;
+  --color-subtle: #71717a;
+  --color-accent: #3b82f6;
+  --color-accent-soft: #60a5fa;
+  --color-success: #22c55e;
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+}
+
+@layer base {
+  html {
+    background-color: #000000;
+    color: #ededed;
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: #000000;
+    color: #ededed;
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+
+  /* Subtle tactile noise grain over pure obsidian canvas */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    pointer-events: none;
+    opacity: 0.024;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+  }
+
+  ::selection {
+    background-color: rgba(237, 237, 237, 0.2);
+    color: #ffffff;
+  }
+
+  :focus-visible {
+    outline: 2px solid #60a5fa;
+    outline-offset: 2px;
+  }
+
+  section[id] {
+    scroll-margin-top: 4.5rem;
+  }
+
+  /* Subtle refined scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #050505;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #262626;
+    border-radius: 9999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #3f3f46;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Editorial monochrome display gradient */
+.text-display-gradient {
+  background: linear-gradient(180deg, #ffffff 0%, #f5f5f5 52%, #8e8e98 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Subtle Next.js-style dot grid canvas */
+.bg-dot-grid {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.085) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Subtle architectural line grid */
+.bg-hairline-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.038) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.038) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Top-lit specular hairline rim (Vercel / Linear inspired) */
+.card-rim {
+  position: relative;
+}
+
+.card-rim::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 12%;
+  right: 12%;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.24),
+    transparent
+  );
+  opacity: 0.55;
+  transition: opacity 280ms ease;
+  z-index: 20;
+}
+
+.card-rim:hover::after {
+  opacity: 1;
+}
+
+/* Spotlight surface using CSS variables updated on pointer move */
+.spotlight-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.spotlight-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 320ms ease;
+  background: radial-gradient(
+    460px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    rgba(255, 255, 255, 0.08),
+    transparent 46%
+  );
+  z-index: 0;
+}
+
+.spotlight-card:hover::before,
+.spotlight-card:focus-within::before {
+  opacity: 1;
+}
+
+/* Soft edge radial mask for background grids */
+.grid-mask-radial {
+  mask-image: radial-gradient(ellipse 78% 68% at 50% 18%, #000 32%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 78% 68% at 50% 18%, #000 32%, transparent 100%);
+}
+
+/* Animated hairline shimmer for subtle live indicator */
+@keyframes pulse-ring {
+  0%, 100% {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.4;
+    transform: scale(1.25);
+  }
+}
+
+.live-dot-ring {
+  animation: pulse-ring 2.4s ease-in-out infinite;
+}
+
+/* Primary button subtle sheen on hover */
+.btn-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-sheen::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    110deg,
+    transparent,
+    rgba(0, 0, 0, 0.08),
+    rgba(255, 255, 255, 0.45),
+    transparent
+  );
+  transform: skewX(-18deg);
+  transition: left 600ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.btn-sheen:hover::before {
+  left: 140%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .live-dot-ring {
+    animation: none;
+  }
+
+  .spotlight-card::before,
+  .card-rim::after,
+  .btn-sheen::before {
+    transition: none;
+  }
+}
