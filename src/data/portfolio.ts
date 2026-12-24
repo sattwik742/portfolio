@@ -80,6 +80,8 @@ export const PROFILE = {
   linkedinUrl:
     process.env.NEXT_PUBLIC_LINKEDIN_URL ||
     "https://www.linkedin.com/in/sattwik2025",
+  leetcodeUsername:
+    process.env.NEXT_PUBLIC_LEETCODE_USERNAME || "sattwik742",
   summary:
     "Motivated Master of Computer Applications (MCA) student with a strong foundation in programming, data structures, relational databases, and computer science fundamentals. Skilled in Python, Java, SQL, and data analytics tools such as Power BI and Microsoft Excel, with strong analytical and problem-solving abilities and a keen interest in artificial intelligence, data-driven decision-making, and database technologies.",
   focusAreas: [
@@ -100,6 +102,7 @@ export const NAV_ITEMS: NavItem[] = [
   { id: "about", label: "About", href: "#about" },
   { id: "education", label: "Education", href: "#education" },
   { id: "skills", label: "Skills", href: "#skills" },
+  { id: "leetcode", label: "LeetCode", href: "#leetcode" },
   { id: "projects", label: "Projects", href: "#projects" },
   { id: "certificates", label: "Certificates", href: "#certificates" },
   { id: "contact", label: "Contact", href: "#contact" },

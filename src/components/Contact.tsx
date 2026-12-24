@@ -141,7 +141,7 @@ export function Contact() {
 
       <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
-          index="05"
+          index="06"
           eyebrow="Contact"
           title="Let's build or collaborate"
           description="Open to internships, entry-level software and data roles, and technical collaborations. Reach out directly or send a validated message below."

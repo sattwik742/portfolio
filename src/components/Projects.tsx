@@ -25,7 +25,7 @@ export function Projects() {
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
-          index="03"
+          index="04"
           eyebrow="Projects"
           title="Selected engineering work"
           description="Practical web and software projects focused on clean structure, accessibility, and measurable impact."

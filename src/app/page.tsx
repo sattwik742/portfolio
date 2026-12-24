@@ -3,6 +3,7 @@ import { Contact } from "@/components/Contact";
 import { Education } from "@/components/Education";
 import { Footer } from "@/components/Footer";
 import { Hero } from "@/components/Hero";
+import { LeetCodeDashboard } from "@/components/LeetCodeDashboard";
 import { Navbar } from "@/components/Navbar";
 import { Projects } from "@/components/Projects";
 import { Skills } from "@/components/Skills";
@@ -15,6 +16,7 @@ export default function HomePage() {
         <Hero />
         <Education />
         <Skills />
+        <LeetCodeDashboard />
         <Projects />
         <Certificates />
         <Contact />
