@@ -75,10 +75,10 @@ export const PROFILE = {
   phoneHref: "tel:+916289073480",
   availability: "Open to Internships & Entry-Level Roles",
   githubUrl:
-    process.env.NEXT_PUBLIC_GITHUB_URL || "https://github.com/sattwik211",
+    process.env.NEXT_PUBLIC_GITHUB_URL || "https://github.com/sattwik742",
   linkedinUrl:
     process.env.NEXT_PUBLIC_LINKEDIN_URL ||
-    "https://www.linkedin.com/in/sattwik-sinha-mahapatra",
+    "https://www.linkedin.com/in/sattwik2025",
   summary:
     "Motivated Master of Computer Applications (MCA) student with a strong foundation in programming, data structures, relational databases, and computer science fundamentals. Skilled in Python, Java, SQL, and data analytics tools such as Power BI and Microsoft Excel, with strong analytical and problem-solving abilities and a keen interest in artificial intelligence, data-driven decision-making, and database technologies.",
   focusAreas: [
