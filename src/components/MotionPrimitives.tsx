@@ -87,7 +87,7 @@ export function SectionHeader({
         </span>
         <span>{eyebrow}</span>
       </div>
-      <h2 className="text-display-gradient text-3xl font-semibold tracking-[-0.035em] sm:text-4xl sm:leading-[1.12]">
+      <h2 className="font-display text-display-gradient text-3xl font-semibold tracking-[-0.03em] sm:text-4xl sm:leading-[1.12]">
         {title}
       </h2>
       <p className="mt-3.5 text-[15px] leading-relaxed text-muted sm:text-base">

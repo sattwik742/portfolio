@@ -1,5 +1,5 @@
-import { ImageResponse } from "next/og";
 import { PROFILE } from "@/data/portfolio";
+import { ImageResponse } from "next/og";
 
 export const alt = `${PROFILE.name} — Portfolio`;
 export const size = { width: 1200, height: 630 };
@@ -48,7 +48,7 @@ export default function OpenGraphImage() {
           >
             {PROFILE.initials}
           </div>
-          <span>sattwik.dev</span>
+          <span>SATTWIK.</span>
         </div>
 
         <div style={{ display: "flex", flexDirection: "column", gap: "18px" }}>

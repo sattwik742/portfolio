@@ -38,7 +38,7 @@ export function Skills() {
   return (
     <section
       id="skills"
-      className="relative border-b border-border bg-[#040404] py-20 sm:py-24"
+      className="relative border-b border-border bg-background-alt py-20 sm:py-24"
     >
       <div
         aria-hidden="true"
@@ -55,7 +55,7 @@ export function Skills() {
 
         {/* Hairline 1px-border bento grid with per-cell spotlight */}
         <Reveal>
-          <div className="card-rim overflow-hidden rounded-2xl border border-border bg-border shadow-[0_16px_60px_-24px_rgba(0,0,0,0.9)]">
+          <div className="card-rim card-shadow overflow-hidden rounded-2xl border border-border bg-border">
             <div className="grid gap-px md:grid-cols-2 lg:grid-cols-3">
               {SKILL_CATEGORIES.map((category, idx) => {
                 const Icon = ICON_MAP[category.iconName];
@@ -71,7 +71,7 @@ export function Skills() {
                   >
                     <div className="relative z-10 flex h-full flex-col">
                       <div className="flex items-start justify-between gap-4">
-                        <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-border-strong/60 bg-black text-foreground shadow-[0_1px_0_0_rgba(255,255,255,0.06)_inset] transition-colors group-hover:border-border-strong">
+                        <div className="inset-highlight flex h-10 w-10 items-center justify-center rounded-xl border border-border-strong/60 bg-panel text-foreground transition-colors group-hover:border-border-strong">
                           <Icon className="h-4 w-4" aria-hidden={true} />
                         </div>
                         <span className="font-mono text-[11px] text-subtle tabular-nums">
@@ -80,7 +80,7 @@ export function Skills() {
                         </span>
                       </div>
 
-                      <h3 className="mt-5 text-base font-semibold tracking-tight text-foreground sm:text-lg">
+                      <h3 className="mt-5 font-display text-base font-semibold tracking-tight text-foreground sm:text-lg">
                         {category.title}
                       </h3>
                       <p className="mt-1.5 text-sm leading-relaxed text-subtle">
@@ -95,7 +95,7 @@ export function Skills() {
                         {category.skills.map((skill) => (
                           <li
                             key={skill}
-                            className="inline-flex items-center rounded-lg border border-border bg-black/85 px-3 py-1.5 font-mono text-xs text-foreground transition-all duration-200 hover:-translate-y-0.5 hover:border-border-strong hover:bg-surface-elevated"
+                            className="inline-flex items-center rounded-lg border border-border bg-panel px-3 py-1.5 font-mono text-xs text-foreground transition-all duration-200 hover:-translate-y-0.5 hover:border-border-strong hover:bg-surface-elevated"
                           >
                             {skill}
                           </li>

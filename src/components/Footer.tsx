@@ -5,7 +5,7 @@ import { GitHubIcon, LinkedInIcon } from "./Icons";
 
 export function Footer() {
   return (
-    <footer className="relative overflow-hidden bg-[#040404]">
+    <footer className="relative overflow-hidden bg-background-alt">
       <div className="mx-auto max-w-6xl px-4 pt-12 pb-8 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
           {/* Status & path badges */}
@@ -86,7 +86,7 @@ export function Footer() {
           aria-hidden="true"
           className="mt-12 select-none border-t border-border/60 pt-8 text-center"
         >
-          <p className="bg-gradient-to-b from-white/[0.11] via-white/[0.04] to-transparent bg-clip-text text-[clamp(2rem,7.5vw,5.75rem)] font-semibold leading-none tracking-[-0.05em] text-transparent">
+          <p className="footer-wordmark font-display text-[clamp(2rem,7.5vw,5.75rem)] font-bold leading-none tracking-[-0.04em]">
             SATTWIK.DEV
           </p>
         </div>

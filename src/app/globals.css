@@ -1,56 +1,155 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #ffffff;
+  --bg-alt: #fafafa;
+  --bg-panel: #f5f5f7;
+  --surface: #ffffff;
+  --surface-elevated: #f4f4f5;
+  --surface-hover: #ececef;
+  --border: #e4e4e7;
+  --border-strong: #c8c8cf;
+  --fg: #0a0a0a;
+  --muted: #52525b;
+  --subtle: #71717a;
+  --accent: #2563eb;
+  --accent-soft: #2563eb;
+  --success: #16a34a;
+  --nav-bg: rgba(255, 255, 255, 0.8);
+  --overlay-bg: rgba(0, 0, 0, 0.45);
+  --dot-color: rgba(0, 0, 0, 0.085);
+  --grid-line: rgba(0, 0, 0, 0.045);
+  --spot-color: rgba(0, 0, 0, 0.045);
+  --rim-color: rgba(0, 0, 0, 0.14);
+  --hero-beam: rgba(0, 0, 0, 0.045);
+  --hero-accent-glow: rgba(37, 99, 235, 0.09);
+  --display-grad: linear-gradient(180deg, #0a0a0a 0%, #18181b 55%, #52525b 100%);
+  --footer-wordmark: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.12) 0%,
+    rgba(0, 0, 0, 0.04) 65%,
+    transparent 100%
+  );
+  --card-shadow: 0 18px 48px -26px rgba(0, 0, 0, 0.14);
+  --inset-highlight: inset 0 1px 0 0 rgba(255, 255, 255, 0.9);
+  --shell-grad: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.03) 0%,
+    rgba(244, 244, 245, 0.85) 55%,
+    #f0f0f2 100%
+  );
+  --scrollbar-track: #fafafa;
+  --scrollbar-thumb: #d4d4d8;
+  --scrollbar-hover: #a1a1aa;
+  --grain-opacity: 0.014;
+  --chrome-dot: #d4d4d8;
+  --error-text: #dc2626;
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #000000;
+  --bg-alt: #040404;
+  --bg-panel: #070707;
+  --surface: #0a0a0a;
+  --surface-elevated: #111111;
+  --surface-hover: #161616;
+  --border: #222222;
+  --border-strong: #3f3f46;
+  --fg: #ededed;
+  --muted: #a1a1aa;
+  --subtle: #71717a;
+  --accent: #3b82f6;
+  --accent-soft: #60a5fa;
+  --success: #22c55e;
+  --nav-bg: rgba(0, 0, 0, 0.75);
+  --overlay-bg: rgba(0, 0, 0, 0.8);
+  --dot-color: rgba(255, 255, 255, 0.085);
+  --grid-line: rgba(255, 255, 255, 0.038);
+  --spot-color: rgba(255, 255, 255, 0.08);
+  --rim-color: rgba(255, 255, 255, 0.24);
+  --hero-beam: rgba(255, 255, 255, 0.13);
+  --hero-accent-glow: rgba(59, 130, 246, 0.12);
+  --display-grad: linear-gradient(180deg, #ffffff 0%, #f5f5f5 52%, #8e8e98 100%);
+  --footer-wordmark: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.11) 0%,
+    rgba(255, 255, 255, 0.04) 60%,
+    transparent 100%
+  );
+  --card-shadow: 0 24px 70px -28px rgba(0, 0, 0, 0.92);
+  --inset-highlight: inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
+  --shell-grad: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.05) 0%,
+    rgba(10, 10, 10, 0.75) 55%,
+    #000000 100%
+  );
+  --scrollbar-track: #050505;
+  --scrollbar-thumb: #262626;
+  --scrollbar-hover: #3f3f46;
+  --grain-opacity: 0.024;
+  --chrome-dot: #3f3f46;
+  --error-text: #fca5a5;
+  color-scheme: dark;
+}
+
 @theme inline {
-  --color-background: #000000;
-  --color-surface: #0a0a0a;
-  --color-surface-elevated: #111111;
-  --color-surface-hover: #161616;
-  --color-border: #222222;
-  --color-border-strong: #3f3f46;
-  --color-foreground: #ededed;
-  --color-muted: #a1a1aa;
-  --color-subtle: #71717a;
-  --color-accent: #3b82f6;
-  --color-accent-soft: #60a5fa;
-  --color-success: #22c55e;
+  --color-background: var(--bg);
+  --color-background-alt: var(--bg-alt);
+  --color-panel: var(--bg-panel);
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-surface-hover: var(--surface-hover);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-foreground: var(--fg);
+  --color-muted: var(--muted);
+  --color-subtle: var(--subtle);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-success: var(--success);
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-space-grotesk), var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
 }
 
 @layer base {
   html {
-    background-color: #000000;
-    color: #ededed;
+    background-color: var(--bg);
+    color: var(--fg);
     scroll-behavior: smooth;
-    color-scheme: dark;
   }
 
   body {
-    background-color: #000000;
-    color: #ededed;
+    background-color: var(--bg);
+    color: var(--fg);
     font-family: var(--font-sans);
     overflow-x: hidden;
+    transition: background-color 220ms ease, color 220ms ease;
   }
 
-  /* Subtle tactile noise grain over pure obsidian canvas */
+  /* Subtle tactile noise grain */
   body::before {
     content: "";
     position: fixed;
     inset: 0;
     z-index: 60;
     pointer-events: none;
-    opacity: 0.024;
+    opacity: var(--grain-opacity);
     background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
     background-repeat: repeat;
   }
 
   ::selection {
-    background-color: rgba(237, 237, 237, 0.2);
-    color: #ffffff;
+    background-color: rgba(59, 130, 246, 0.24);
+    color: var(--fg);
   }
 
   :focus-visible {
-    outline: 2px solid #60a5fa;
+    outline: 2px solid var(--accent-soft);
     outline-offset: 2px;
   }
 
@@ -58,23 +157,22 @@
     scroll-margin-top: 4.5rem;
   }
 
-  /* Subtle refined scrollbar */
   ::-webkit-scrollbar {
     width: 8px;
     height: 8px;
   }
 
   ::-webkit-scrollbar-track {
-    background: #050505;
+    background: var(--scrollbar-track);
   }
 
   ::-webkit-scrollbar-thumb {
-    background: #262626;
+    background: var(--scrollbar-thumb);
     border-radius: 9999px;
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: #3f3f46;
+    background: var(--scrollbar-hover);
   }
 }
 
@@ -84,27 +182,49 @@
 
 /* Editorial monochrome display gradient */
 .text-display-gradient {
-  background: linear-gradient(180deg, #ffffff 0%, #f5f5f5 52%, #8e8e98 100%);
+  background: var(--display-grad);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
-/* Subtle Next.js-style dot grid canvas */
+/* Subtle footer ghost wordmark */
+.footer-wordmark {
+  background: var(--footer-wordmark);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Theme-aware dot grid */
 .bg-dot-grid {
-  background-image: radial-gradient(rgba(255, 255, 255, 0.085) 1px, transparent 1px);
+  background-image: radial-gradient(var(--dot-color) 1px, transparent 1px);
   background-size: 24px 24px;
 }
 
-/* Subtle architectural line grid */
+/* Theme-aware architectural line grid */
 .bg-hairline-grid {
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.038) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.038) 1px, transparent 1px);
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
   background-size: 64px 64px;
 }
 
-/* Top-lit specular hairline rim (Vercel / Linear inspired) */
+/* Theme-aware double-bezel shell */
+.bezel-shell {
+  background: var(--shell-grad);
+  box-shadow: var(--card-shadow);
+}
+
+.card-shadow {
+  box-shadow: var(--card-shadow);
+}
+
+.inset-highlight {
+  box-shadow: var(--inset-highlight);
+}
+
+/* Top-lit specular hairline rim */
 .card-rim {
   position: relative;
 }
@@ -117,12 +237,7 @@
   right: 12%;
   height: 1px;
   pointer-events: none;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(255, 255, 255, 0.24),
-    transparent
-  );
+  background: linear-gradient(90deg, transparent, var(--rim-color), transparent);
   opacity: 0.55;
   transition: opacity 280ms ease;
   z-index: 20;
@@ -147,7 +262,7 @@
   transition: opacity 320ms ease;
   background: radial-gradient(
     460px circle at var(--spot-x, 50%) var(--spot-y, 50%),
-    rgba(255, 255, 255, 0.08),
+    var(--spot-color),
     transparent 46%
   );
   z-index: 0;
@@ -164,9 +279,10 @@
   -webkit-mask-image: radial-gradient(ellipse 78% 68% at 50% 18%, #000 32%, transparent 100%);
 }
 
-/* Animated hairline shimmer for subtle live indicator */
+/* Subtle live beacon animation */
 @keyframes pulse-ring {
-  0%, 100% {
+  0%,
+  100% {
     opacity: 0.9;
     transform: scale(1);
   }
@@ -196,8 +312,8 @@
   background: linear-gradient(
     110deg,
     transparent,
-    rgba(0, 0, 0, 0.08),
-    rgba(255, 255, 255, 0.45),
+    rgba(255, 255, 255, 0.22),
+    rgba(255, 255, 255, 0.42),
     transparent
   );
   transform: skewX(-18deg);
@@ -212,6 +328,10 @@
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  body {
+    transition: none;
   }
 
   .live-dot-ring {

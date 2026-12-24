@@ -14,7 +14,7 @@ export function Education() {
   return (
     <section
       id="education"
-      className="relative border-b border-border bg-black py-20 sm:py-24"
+      className="relative border-b border-border bg-background py-20 sm:py-24"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
@@ -40,7 +40,7 @@ export function Education() {
                     aria-hidden="true"
                     className={`absolute top-6 left-[9px] hidden h-3.5 w-3.5 items-center justify-center rounded-full border sm:flex ${
                       item.status === "Ongoing"
-                        ? "border-accent-soft bg-black shadow-[0_0_12px_rgba(96,165,250,0.45)]"
+                        ? "border-accent-soft bg-background shadow-[0_0_12px_rgba(96,165,250,0.45)]"
                         : "border-border-strong bg-surface-elevated"
                     }`}
                   >
@@ -71,7 +71,7 @@ export function Education() {
                           </span>
                         </div>
 
-                        <h3 className="mt-3 text-lg font-semibold tracking-tight text-foreground sm:text-xl">
+                        <h3 className="mt-3 font-display text-lg font-semibold tracking-tight text-foreground sm:text-xl">
                           {item.degree}
                         </h3>
                         <p className="mt-1 text-sm text-muted">
@@ -90,7 +90,7 @@ export function Education() {
                         <p className="font-mono text-[10px] tracking-wider text-subtle uppercase">
                           {item.scoreLabel}
                         </p>
-                        <p className="mt-1 text-2xl font-semibold tracking-tight text-foreground tabular-nums sm:text-3xl">
+                        <p className="mt-1 font-display text-2xl font-semibold tracking-tight text-foreground tabular-nums sm:text-3xl">
                           {item.scoreValue}
                         </p>
                         <div

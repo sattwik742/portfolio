@@ -1,6 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import {
+  CERTIFICATES,
+  PROFILE,
+  SKILL_CATEGORIES,
+} from "@/data/portfolio";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowRight,
@@ -12,11 +16,7 @@ import {
   Phone,
   Terminal,
 } from "lucide-react";
-import {
-  CERTIFICATES,
-  PROFILE,
-  SKILL_CATEGORIES,
-} from "@/data/portfolio";
+import { useState } from "react";
 import { CopyButton } from "./CopyButton";
 import { GitHubIcon, LinkedInIcon } from "./Icons";
 import { BlueprintCrosshair, SpotlightCard } from "./MotionPrimitives";
@@ -28,10 +28,10 @@ const TABS: {
   label: string;
   icon: typeof Terminal;
 }[] = [
-  { id: "overview", label: "Overview", icon: Terminal },
-  { id: "stack", label: "Stack", icon: Code2 },
-  { id: "credentials", label: "Credentials", icon: Award },
-];
+    { id: "overview", label: "Overview", icon: Terminal },
+    { id: "stack", label: "Stack", icon: Code2 },
+    { id: "credentials", label: "Credentials", icon: Award },
+  ];
 
 const COMPACT_STACK_GROUPS = SKILL_CATEGORIES.filter(
   (c) => c.id !== "core"
@@ -52,11 +52,19 @@ export function Hero() {
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 -top-44 h-[34rem] bg-[radial-gradient(ellipse_62%_50%_at_50%_8%,rgba(255,255,255,0.13),transparent_72%)]"
+        style={{
+          background:
+            "radial-gradient(ellipse 62% 50% at 50% 8%, var(--hero-beam), transparent 72%)",
+        }}
+        className="pointer-events-none absolute inset-x-0 -top-44 h-[34rem]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-12 left-1/2 h-64 w-[44rem] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse,rgba(59,130,246,0.12),transparent_68%)] blur-3xl"
+        style={{
+          background:
+            "radial-gradient(ellipse, var(--hero-accent-glow), transparent 68%)",
+        }}
+        className="pointer-events-none absolute top-12 left-1/2 h-64 w-[44rem] -translate-x-1/2 rounded-full blur-3xl"
       />
 
       <div className="relative mx-auto max-w-6xl px-4 pt-16 pb-16 sm:px-6 sm:pt-24 sm:pb-24 lg:px-8 lg:pt-28 lg:pb-24">
@@ -66,7 +74,7 @@ export function Hero() {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-            className="mb-7 inline-flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 rounded-full border border-border-strong/70 bg-surface/90 py-1.5 pr-4 pl-3 font-mono text-[11px] text-muted shadow-[0_1px_0_0_rgba(255,255,255,0.06)_inset]"
+            className="inset-highlight mb-7 inline-flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 rounded-full border border-border-strong/70 bg-surface/90 py-1.5 pr-4 pl-3 font-mono text-[11px] text-muted"
           >
             <span className="relative flex h-2 w-2" aria-hidden="true">
               <span className="live-dot-ring absolute inline-flex h-full w-full rounded-full bg-success opacity-80" />
@@ -90,7 +98,7 @@ export function Hero() {
               delay: 0.05,
               ease: [0.22, 1, 0.36, 1],
             }}
-            className="text-display-gradient text-[2.75rem] font-semibold leading-[1.02] tracking-[-0.048em] sm:text-6xl lg:text-[4.5rem]"
+            className="font-display text-display-gradient text-[2.75rem] font-semibold leading-[1.03] tracking-[-0.04em] sm:text-6xl lg:text-[4.65rem]"
           >
             {PROFILE.name}
           </motion.h1>
@@ -138,14 +146,14 @@ export function Hero() {
           >
             <a
               href="#contact"
-              className="btn-sheen inline-flex h-11 items-center gap-2 rounded-lg bg-foreground px-5 text-sm font-medium text-background transition-all hover:bg-white"
+              className="btn-sheen inline-flex h-11 items-center gap-2 rounded-lg bg-foreground px-5 text-sm font-medium text-background transition-opacity hover:opacity-90"
             >
               <span>Get in Touch</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </a>
             <a
               href="#projects"
-              className="inline-flex h-11 items-center gap-2 rounded-lg border border-border-strong bg-surface/90 px-5 text-sm font-medium text-foreground shadow-[0_1px_0_0_rgba(255,255,255,0.06)_inset] transition-colors hover:bg-surface-elevated"
+              className="inset-highlight inline-flex h-11 items-center gap-2 rounded-lg border border-border-strong bg-surface/90 px-5 text-sm font-medium text-foreground transition-colors hover:bg-surface-elevated"
             >
               View Projects
             </a>
@@ -184,7 +192,7 @@ export function Hero() {
               <Mail className="h-3.5 w-3.5 text-subtle" aria-hidden="true" />
               <a
                 href={`mailto:${PROFILE.email}`}
-                className="transition-colors hover:text-white"
+                className="transition-colors hover:text-accent-soft"
               >
                 {PROFILE.email}
               </a>
@@ -224,19 +232,28 @@ export function Hero() {
           <BlueprintCrosshair className="absolute -bottom-[6px] -left-[6px] z-30" />
           <BlueprintCrosshair className="absolute -right-[6px] -bottom-[6px] z-30" />
 
-          {/* Outer double-bezel obsidian shell */}
-          <div className="card-rim rounded-[1.35rem] border border-border-strong/65 bg-gradient-to-b from-white/[0.05] via-surface/75 to-black p-2 shadow-[0_28px_90px_-24px_rgba(0,0,0,0.95)]">
+          {/* Outer double-bezel shell */}
+          <div className="bezel-shell card-rim rounded-[1.35rem] border border-border-strong/65 p-2">
             <SpotlightCard
               rim={false}
-              className="overflow-hidden rounded-[1rem] border-border bg-[#070707]"
+              className="overflow-hidden rounded-[1rem] border-border bg-panel"
             >
               {/* Workbench Header / Tab Bar */}
               <div className="flex flex-col gap-3 border-b border-border bg-surface/95 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-5">
                 <div className="flex items-center gap-3">
                   <div className="flex items-center gap-1.5" aria-hidden="true">
-                    <span className="h-2.5 w-2.5 rounded-full bg-zinc-700" />
-                    <span className="h-2.5 w-2.5 rounded-full bg-zinc-700" />
-                    <span className="h-2.5 w-2.5 rounded-full bg-zinc-700" />
+                    <span
+                      style={{ backgroundColor: "var(--chrome-dot)" }}
+                      className="h-2.5 w-2.5 rounded-full"
+                    />
+                    <span
+                      style={{ backgroundColor: "var(--chrome-dot)" }}
+                      className="h-2.5 w-2.5 rounded-full"
+                    />
+                    <span
+                      style={{ backgroundColor: "var(--chrome-dot)" }}
+                      className="h-2.5 w-2.5 rounded-full"
+                    />
                   </div>
                   <span className="h-3.5 w-px bg-border" aria-hidden="true" />
                   <span className="font-mono text-[11px] text-subtle">
@@ -248,7 +265,7 @@ export function Hero() {
                 <div
                   role="tablist"
                   aria-label="Hero profile snapshot tabs"
-                  className="inline-flex w-fit items-center gap-1 rounded-full border border-border bg-black p-1"
+                  className="inline-flex w-fit items-center gap-1 rounded-full border border-border bg-background p-1"
                 >
                   {TABS.map((tab) => {
                     const Icon = tab.icon;
@@ -260,11 +277,10 @@ export function Hero() {
                         role="tab"
                         aria-selected={isActive}
                         onClick={() => setActiveTab(tab.id)}
-                        className={`relative inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-medium transition-colors ${
-                          isActive
+                        className={`relative inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-medium transition-colors ${isActive
                             ? "text-foreground"
                             : "text-muted hover:text-foreground"
-                        }`}
+                          }`}
                       >
                         {isActive && (
                           <motion.span
@@ -301,7 +317,7 @@ export function Hero() {
                       className="grid lg:grid-cols-12"
                     >
                       {/* Code spec pane */}
-                      <div className="border-b border-border p-5 font-mono text-xs leading-[1.9] sm:p-7 lg:col-span-6 lg:border-r lg:border-b-0">
+                      <div className="border-b border-border bg-panel p-5 font-mono text-xs leading-[1.9] sm:p-7 lg:col-span-6 lg:border-r lg:border-b-0">
                         <div className="mb-3 flex items-center justify-between text-[10px] tracking-wider text-subtle uppercase">
                           <span>src/data/profile.ts</span>
                           <span>TypeScript · strict</span>
@@ -366,13 +382,13 @@ export function Hero() {
                         {PROFILE.quickMetrics.map((metric) => (
                           <div
                             key={metric.label}
-                            className="flex flex-col justify-between bg-[#090909] p-5 transition-colors hover:bg-surface-elevated sm:p-6"
+                            className="flex flex-col justify-between bg-surface p-5 transition-colors hover:bg-surface-elevated sm:p-6"
                           >
                             <p className="font-mono text-[10px] tracking-wider text-subtle uppercase">
                               {metric.label}
                             </p>
                             <div className="mt-4">
-                              <p className="text-3xl font-semibold tracking-tight text-foreground tabular-nums sm:text-4xl">
+                              <p className="font-display text-3xl font-semibold tracking-tight text-foreground tabular-nums sm:text-4xl">
                                 {metric.value}
                               </p>
                               <p className="mt-1 text-xs text-muted">
@@ -397,7 +413,7 @@ export function Hero() {
                       {COMPACT_STACK_GROUPS.map((group, idx) => (
                         <div
                           key={group.id}
-                          className="flex flex-col justify-between bg-[#090909] p-5 sm:p-6"
+                          className="flex flex-col justify-between bg-surface p-5 sm:p-6"
                         >
                           <div>
                             <p className="font-mono text-[10px] text-subtle tabular-nums">
@@ -411,7 +427,7 @@ export function Hero() {
                             {group.skills.map((skill) => (
                               <li
                                 key={skill}
-                                className="rounded-md border border-border bg-black px-2.5 py-1 font-mono text-[11px] text-foreground"
+                                className="rounded-md border border-border bg-panel px-2.5 py-1 font-mono text-[11px] text-foreground"
                               >
                                 {skill}
                               </li>
@@ -435,7 +451,7 @@ export function Hero() {
                         <a
                           key={cert.id}
                           href="#certificates"
-                          className="group flex flex-col justify-between bg-[#090909] p-5 transition-colors hover:bg-surface-elevated sm:p-6"
+                          className="group flex flex-col justify-between bg-surface p-5 transition-colors hover:bg-surface-elevated sm:p-6"
                         >
                           <div className="flex items-start justify-between gap-3">
                             <span className="font-mono text-[10px] tracking-wider text-subtle uppercase">
@@ -446,7 +462,7 @@ export function Hero() {
                               aria-hidden="true"
                             />
                           </div>
-                          <p className="mt-3 text-sm font-semibold tracking-tight text-foreground sm:text-[15px]">
+                          <p className="mt-3 font-display text-[15px] font-semibold tracking-tight text-foreground">
                             {cert.title}
                           </p>
                           <p className="mt-1 font-mono text-[11px] text-muted">
@@ -460,7 +476,7 @@ export function Hero() {
               </div>
 
               {/* Subtle status footer bar inside workbench */}
-              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border bg-black px-4 py-2.5 font-mono text-[11px] text-subtle sm:px-5">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border bg-background px-4 py-2.5 font-mono text-[11px] text-subtle sm:px-5">
                 <div className="flex items-center gap-2">
                   <span
                     className="h-1.5 w-1.5 rounded-full bg-success"

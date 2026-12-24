@@ -24,10 +24,24 @@ type FilterValue = "All" | "2026" | "2024";
 const FILTERS: FilterValue[] = ["All", "2026", "2024"];
 
 const ISSUER_BADGE: Record<string, { code: string; accent: string }> = {
-  "oracle-ai-db": { code: "OR", accent: "text-red-400 border-red-500/30 bg-red-500/10" },
-  "google-prompting-essentials": { code: "G", accent: "text-sky-400 border-sky-500/30 bg-sky-500/10" },
-  "sql-basic": { code: "SQL", accent: "text-emerald-400 border-emerald-500/30 bg-emerald-500/10" },
-  "crash-course-python": { code: "PY", accent: "text-amber-300 border-amber-500/30 bg-amber-500/10" },
+  "oracle-ai-db": {
+    code: "OR",
+    accent: "text-red-500 dark:text-red-400 border-red-500/30 bg-red-500/10",
+  },
+  "google-prompting-essentials": {
+    code: "G",
+    accent: "text-sky-600 dark:text-sky-400 border-sky-500/30 bg-sky-500/10",
+  },
+  "sql-basic": {
+    code: "SQL",
+    accent:
+      "text-emerald-600 dark:text-emerald-400 border-emerald-500/30 bg-emerald-500/10",
+  },
+  "crash-course-python": {
+    code: "PY",
+    accent:
+      "text-amber-600 dark:text-amber-300 border-amber-500/30 bg-amber-500/10",
+  },
 };
 
 export function Certificates() {
@@ -60,7 +74,7 @@ export function Certificates() {
   return (
     <section
       id="certificates"
-      className="relative border-b border-border bg-[#040404] py-20 sm:py-24"
+      className="relative border-b border-border bg-background-alt py-20 sm:py-24"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
@@ -75,7 +89,7 @@ export function Certificates() {
           <div
             role="tablist"
             aria-label="Filter certificates by year"
-            className="mb-12 inline-flex w-fit items-center gap-1 rounded-full border border-border bg-surface p-1 shadow-[0_1px_0_0_rgba(255,255,255,0.04)_inset]"
+            className="inset-highlight mb-12 inline-flex w-fit items-center gap-1 rounded-full border border-border bg-surface p-1"
           >
             {FILTERS.map((year) => {
               const isActive = filter === year;
@@ -124,7 +138,7 @@ export function Certificates() {
             {filteredCertificates.map((cert) => {
               const badge = ISSUER_BADGE[cert.id] ?? {
                 code: "CR",
-                accent: "text-foreground border-border bg-black",
+                accent: "text-foreground border-border bg-panel",
               };
 
               return (
@@ -145,7 +159,7 @@ export function Certificates() {
                           >
                             {badge.code}
                           </div>
-                          <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-black/80 px-2.5 py-1 font-mono text-[11px] text-muted tabular-nums">
+                          <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-panel px-2.5 py-1 font-mono text-[11px] text-muted tabular-nums">
                             <Calendar
                               className="h-3 w-3 text-subtle"
                               aria-hidden="true"
@@ -154,7 +168,7 @@ export function Certificates() {
                           </span>
                         </div>
 
-                        <h3 className="mt-5 text-lg font-semibold leading-snug tracking-tight text-foreground sm:text-[1.18rem]">
+                        <h3 className="mt-5 font-display text-lg font-semibold leading-snug tracking-tight text-foreground sm:text-[1.18rem]">
                           {cert.title}
                         </h3>
                         <p className="mt-1.5 font-mono text-xs text-subtle">
@@ -178,7 +192,7 @@ export function Certificates() {
                         <button
                           type="button"
                           onClick={() => setSelected(cert)}
-                          className="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-border bg-black px-3 py-1.5 text-xs font-medium text-foreground transition-colors hover:border-border-strong hover:bg-surface-elevated"
+                          className="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-border bg-panel px-3 py-1.5 text-xs font-medium text-foreground transition-colors hover:border-border-strong hover:bg-surface-elevated"
                         >
                           <span>Details</span>
                           <ChevronRight
@@ -223,7 +237,8 @@ export function Certificates() {
               exit={{ opacity: 0 }}
               transition={{ duration: 0.2 }}
               onClick={() => setSelected(null)}
-              className="fixed inset-0 cursor-pointer bg-black/80 backdrop-blur-sm"
+              style={{ backgroundColor: "var(--overlay-bg)" }}
+              className="fixed inset-0 cursor-pointer backdrop-blur-sm"
             />
 
             <motion.aside
@@ -231,7 +246,7 @@ export function Certificates() {
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
               transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-              className="relative z-10 flex h-full w-full max-w-md flex-col border-l border-border-strong/70 bg-[#090909] shadow-2xl"
+              className="relative z-10 flex h-full w-full max-w-md flex-col border-l border-border-strong/70 bg-surface shadow-2xl"
             >
               <div className="flex items-center justify-between border-b border-border px-6 py-4">
                 <div className="flex items-center gap-2 font-mono text-xs text-muted uppercase">
@@ -239,7 +254,7 @@ export function Certificates() {
                   <span>Credential Details</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <kbd className="hidden rounded border border-border bg-black px-1.5 py-0.5 font-mono text-[10px] text-subtle sm:inline">
+                  <kbd className="hidden rounded border border-border bg-panel px-1.5 py-0.5 font-mono text-[10px] text-subtle sm:inline">
                     ESC
                   </kbd>
                   <button
@@ -260,7 +275,7 @@ export function Certificates() {
 
                 <h3
                   id="certificate-drawer-title"
-                  className="mt-4 text-xl font-semibold tracking-tight text-foreground"
+                  className="mt-4 font-display text-xl font-semibold tracking-tight text-foreground"
                 >
                   {selected.title}
                 </h3>
@@ -268,7 +283,7 @@ export function Certificates() {
                   {selected.issuer} · {selected.category}
                 </p>
 
-                <div className="mt-6 rounded-xl border border-border bg-black p-4">
+                <div className="mt-6 rounded-xl border border-border bg-panel p-4">
                   <p className="font-mono text-[10px] tracking-wider text-subtle uppercase">
                     Overview
                   </p>
@@ -320,7 +335,7 @@ export function Certificates() {
                     href={selected.verificationUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-lg bg-foreground px-4 py-2 text-xs font-medium text-background transition-colors hover:bg-white"
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-foreground px-4 py-2 text-xs font-medium text-background transition-opacity hover:opacity-90"
                   >
                     <span>Verify Credential</span>
                     <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />

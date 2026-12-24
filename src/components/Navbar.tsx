@@ -5,6 +5,7 @@ import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { NAV_ITEMS, PROFILE } from "@/data/portfolio";
 import { GitHubIcon, LinkedInIcon } from "./Icons";
+import { ThemeToggle } from "./ThemeToggle";
 
 export function Navbar() {
   const [activeId, setActiveId] = useState<string>("about");
@@ -63,7 +64,10 @@ export function Navbar() {
   }, [mobileOpen]);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border/80 bg-black/75 backdrop-blur-xl">
+    <header
+      style={{ backgroundColor: "var(--nav-bg)" }}
+      className="sticky top-0 z-50 border-b border-border/80 backdrop-blur-xl"
+    >
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
         {/* Brand monogram mark */}
         <a
@@ -72,17 +76,17 @@ export function Navbar() {
           className="group flex items-center gap-2.5 rounded-md focus-visible:outline-none"
           aria-label={`${PROFILE.name} — back to top`}
         >
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-border-strong bg-surface-elevated font-mono text-xs font-semibold tracking-tight text-foreground shadow-[0_1px_0_0_rgba(255,255,255,0.08)_inset] transition-colors group-hover:border-white/30">
+          <span className="inset-highlight flex h-8 w-8 items-center justify-center rounded-lg border border-border-strong bg-surface-elevated font-display text-xs font-bold tracking-tight text-foreground transition-colors group-hover:border-foreground/40">
             {PROFILE.initials}
           </span>
-          <span className="hidden text-sm font-medium tracking-tight text-foreground sm:inline">
+          <span className="hidden font-display text-[15px] font-semibold tracking-tight text-foreground sm:inline">
             Sattwik<span className="text-subtle">.dev</span>
           </span>
         </a>
 
         {/* Desktop navigation */}
         <nav aria-label="Primary navigation" className="hidden md:block">
-          <ul className="flex items-center gap-0.5 rounded-full border border-border bg-surface/90 p-1 shadow-[0_0_0_1px_rgba(255,255,255,0.02)_inset]">
+          <ul className="flex items-center gap-0.5 rounded-full border border-border bg-surface/90 p-1">
             {NAV_ITEMS.map((item) => {
               const isActive = activeId === item.id;
               return (
@@ -105,7 +109,7 @@ export function Navbar() {
                           stiffness: 420,
                           damping: 34,
                         }}
-                        className="absolute inset-0 rounded-full border border-border-strong bg-surface-elevated shadow-[0_1px_0_0_rgba(255,255,255,0.08)_inset]"
+                        className="inset-highlight absolute inset-0 rounded-full border border-border-strong bg-surface-elevated"
                       />
                     )}
                     <span className="relative z-10">{item.label}</span>
@@ -116,8 +120,9 @@ export function Navbar() {
           </ul>
         </nav>
 
-        {/* Social actions + subtle CTA + mobile trigger */}
+        {/* Theme toggle, social actions, CTA & mobile trigger */}
         <div className="flex items-center gap-2">
+          <ThemeToggle />
           <a
             href={PROFILE.githubUrl}
             target="_blank"
@@ -138,7 +143,7 @@ export function Navbar() {
           </a>
           <a
             href="#contact"
-            className="hidden h-8 items-center rounded-full bg-foreground px-3.5 text-xs font-medium text-background transition-colors hover:bg-white lg:inline-flex"
+            className="hidden h-8 items-center rounded-full bg-foreground px-3.5 text-xs font-medium text-background transition-opacity hover:opacity-90 lg:inline-flex"
           >
             Hire Me
           </a>
@@ -175,15 +180,15 @@ export function Navbar() {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-            className="overflow-hidden border-t border-border bg-black/95 backdrop-blur-xl md:hidden"
+            className="overflow-hidden border-t border-border bg-background/95 backdrop-blur-xl md:hidden"
           >
             <nav aria-label="Mobile navigation" className="px-4 py-4">
               <div className="mb-3 flex items-center gap-3 rounded-xl border border-border bg-surface p-3">
-                <span className="flex h-10 w-10 items-center justify-center rounded-lg border border-border-strong bg-surface-elevated font-mono text-xs font-semibold text-foreground">
+                <span className="flex h-10 w-10 items-center justify-center rounded-lg border border-border-strong bg-surface-elevated font-display text-xs font-bold text-foreground">
                   {PROFILE.initials}
                 </span>
                 <div>
-                  <p className="text-sm font-medium text-foreground">
+                  <p className="font-display text-sm font-semibold text-foreground">
                     {PROFILE.name}
                   </p>
                   <p className="font-mono text-[11px] text-subtle">

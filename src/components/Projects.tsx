@@ -20,7 +20,7 @@ export function Projects() {
   return (
     <section
       id="projects"
-      className="relative border-b border-border bg-black py-20 sm:py-24"
+      className="relative border-b border-border bg-background py-20 sm:py-24"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
@@ -33,7 +33,7 @@ export function Projects() {
         <div className="space-y-6">
           {PROJECTS.map((project) => (
             <Reveal key={project.id}>
-              <SpotlightCard className="overflow-hidden shadow-[0_20px_70px_-28px_rgba(0,0,0,0.9)]">
+              <SpotlightCard className="card-shadow overflow-hidden">
                 <div className="grid lg:grid-cols-12">
                   {/* Left: Project narrative */}
                   <div className="flex flex-col justify-between p-6 sm:p-9 lg:col-span-7">
@@ -52,7 +52,7 @@ export function Projects() {
                         </span>
                       </div>
 
-                      <h3 className="mt-5 text-2xl font-semibold tracking-[-0.03em] text-foreground sm:text-3xl">
+                      <h3 className="mt-5 font-display text-2xl font-semibold tracking-[-0.025em] text-foreground sm:text-3xl">
                         {project.title}
                       </h3>
                       <p className="mt-1.5 font-mono text-xs text-subtle">
@@ -88,7 +88,7 @@ export function Projects() {
                           {project.stack.map((tech) => (
                             <li
                               key={tech}
-                              className="rounded-lg border border-border bg-black px-3 py-1 font-mono text-xs text-foreground"
+                              className="rounded-lg border border-border bg-panel px-3 py-1 font-mono text-xs text-foreground"
                             >
                               {tech}
                             </li>
@@ -100,7 +100,7 @@ export function Projects() {
                         href={project.liveUrl ?? PROFILE.githubUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="btn-sheen inline-flex h-10 shrink-0 items-center gap-1.5 rounded-lg bg-foreground px-4 text-xs font-medium text-background transition-colors hover:bg-white"
+                        className="btn-sheen inline-flex h-10 shrink-0 items-center gap-1.5 rounded-lg bg-foreground px-4 text-xs font-medium text-background transition-opacity hover:opacity-90"
                       >
                         <span>
                           {project.liveUrl ? "Visit Live Site" : "View on GitHub"}
@@ -111,7 +111,7 @@ export function Projects() {
                   </div>
 
                   {/* Right: Architectural browser preview wireframe */}
-                  <div className="relative flex flex-col justify-between overflow-hidden border-t border-border bg-[#060606] p-6 sm:p-9 lg:col-span-5 lg:border-t-0 lg:border-l">
+                  <div className="relative flex flex-col justify-between overflow-hidden border-t border-border bg-panel p-6 sm:p-9 lg:col-span-5 lg:border-t-0 lg:border-l">
                     <div
                       aria-hidden="true"
                       className="pointer-events-none absolute inset-0 bg-dot-grid opacity-55"
@@ -122,7 +122,7 @@ export function Projects() {
                     />
 
                     {/* Impact highlight pill */}
-                    <div className="card-rim relative z-10 mb-6 flex items-center justify-between rounded-xl border border-border-strong/60 bg-black/90 p-4 backdrop-blur-sm">
+                    <div className="card-rim relative z-10 mb-6 flex items-center justify-between rounded-xl border border-border-strong/60 bg-surface/95 p-4 backdrop-blur-sm">
                       <div>
                         <p className="font-mono text-[10px] tracking-wider text-subtle uppercase">
                           Measured Outcome
@@ -131,7 +131,7 @@ export function Projects() {
                           {project.impactLabel}
                         </p>
                       </div>
-                      <div className="flex items-center gap-1.5 font-mono text-3xl font-semibold tracking-tight text-foreground tabular-nums">
+                      <div className="flex items-center gap-1.5 font-display text-3xl font-semibold tracking-tight text-foreground tabular-nums">
                         <TrendingUp
                           className="h-5 w-5 text-success"
                           aria-hidden="true"
@@ -141,15 +141,24 @@ export function Projects() {
                     </div>
 
                     {/* Stylized UI preview frame */}
-                    <div className="relative z-10 overflow-hidden rounded-xl border border-border-strong/70 bg-black shadow-[0_24px_60px_-15px_rgba(0,0,0,0.9)] transition-transform duration-500 ease-out group-hover:-translate-y-0.5">
+                    <div className="card-shadow relative z-10 overflow-hidden rounded-xl border border-border-strong/70 bg-surface transition-transform duration-500 ease-out group-hover:-translate-y-0.5">
                       {/* Browser chrome */}
-                      <div className="flex items-center justify-between border-b border-border bg-surface px-3.5 py-2.5">
+                      <div className="flex items-center justify-between border-b border-border bg-surface-elevated px-3.5 py-2.5">
                         <div className="flex items-center gap-1.5" aria-hidden="true">
-                          <span className="h-2.5 w-2.5 rounded-full bg-zinc-700" />
-                          <span className="h-2.5 w-2.5 rounded-full bg-zinc-700" />
-                          <span className="h-2.5 w-2.5 rounded-full bg-zinc-700" />
+                          <span
+                            style={{ backgroundColor: "var(--chrome-dot)" }}
+                            className="h-2.5 w-2.5 rounded-full"
+                          />
+                          <span
+                            style={{ backgroundColor: "var(--chrome-dot)" }}
+                            className="h-2.5 w-2.5 rounded-full"
+                          />
+                          <span
+                            style={{ backgroundColor: "var(--chrome-dot)" }}
+                            className="h-2.5 w-2.5 rounded-full"
+                          />
                         </div>
-                        <span className="rounded-md border border-border bg-black px-2.5 py-0.5 font-mono text-[10px] text-subtle">
+                        <span className="rounded-md border border-border bg-background px-2.5 py-0.5 font-mono text-[10px] text-subtle">
                           kdevs-club.netlify.app
                         </span>
                         <Layers
@@ -222,7 +231,7 @@ export function Projects() {
 
           {/* Subtle future-work hairline slot */}
           <Reveal delay={0.08}>
-            <div className="flex flex-col items-start justify-between gap-4 rounded-2xl border border-dashed border-border-strong/60 bg-[#060606] p-5 sm:flex-row sm:items-center sm:px-7">
+            <div className="flex flex-col items-start justify-between gap-4 rounded-2xl border border-dashed border-border-strong/60 bg-background-alt p-5 sm:flex-row sm:items-center sm:px-7">
               <div>
                 <p className="font-mono text-xs text-foreground">
                   Additional builds in progress

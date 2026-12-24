@@ -124,12 +124,12 @@ export function Contact() {
   }
 
   const inputBase =
-    "mt-1.5 w-full rounded-lg border bg-black/90 px-3.5 py-2.5 text-sm text-foreground placeholder:text-subtle transition-colors focus:border-accent-soft focus:outline-none";
+    "mt-1.5 w-full rounded-lg border bg-panel px-3.5 py-2.5 text-sm text-foreground placeholder:text-subtle transition-colors focus:border-accent-soft focus:outline-none";
 
   return (
     <section
       id="contact"
-      className="relative overflow-hidden border-b border-border bg-black py-20 sm:py-24"
+      className="relative overflow-hidden border-b border-border bg-background py-20 sm:py-24"
     >
       {/* Ambient subtle radial glow behind contact grid */}
       <div
@@ -151,7 +151,7 @@ export function Contact() {
             <SpotlightCard className="p-5">
               <div className="flex items-start justify-between gap-3">
                 <div className="flex items-start gap-3.5">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-border-strong/60 bg-black text-foreground">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-border-strong/60 bg-panel text-foreground">
                     <Mail className="h-4 w-4" aria-hidden="true" />
                   </div>
                   <div className="min-w-0">
@@ -170,7 +170,7 @@ export function Contact() {
                   value={PROFILE.email}
                   label="Copy"
                   copiedLabel="Copied"
-                  className="shrink-0 rounded-lg border border-border bg-black px-2.5 py-1.5 font-mono text-[11px] text-muted hover:border-border-strong hover:text-foreground"
+                  className="shrink-0 rounded-lg border border-border bg-panel px-2.5 py-1.5 font-mono text-[11px] text-muted hover:border-border-strong hover:text-foreground"
                 />
               </div>
             </SpotlightCard>
@@ -181,7 +181,7 @@ export function Contact() {
                 className="flex items-center justify-between gap-3"
               >
                 <div className="flex items-center gap-3.5">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-border-strong/60 bg-black text-foreground">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-border-strong/60 bg-panel text-foreground">
                     <Phone className="h-4 w-4" aria-hidden="true" />
                   </div>
                   <div>
@@ -202,7 +202,7 @@ export function Contact() {
 
             <SpotlightCard className="p-5">
               <div className="flex items-center gap-3.5">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-border-strong/60 bg-black text-foreground">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-border-strong/60 bg-panel text-foreground">
                   <MapPin className="h-4 w-4" aria-hidden="true" />
                 </div>
                 <div>
@@ -261,15 +261,15 @@ export function Contact() {
 
           {/* Right column: Validated contact form */}
           <Reveal delay={0.06} className="lg:col-span-7">
-            <SpotlightCard className="p-6 sm:p-8 shadow-[0_20px_70px_-30px_rgba(0,0,0,0.9)]">
+            <SpotlightCard className="card-shadow p-6 sm:p-8">
               <div className="mb-6 flex items-center justify-between gap-4 border-b border-border pb-4">
                 <div>
-                  <h3 className="text-lg font-semibold tracking-tight text-foreground">
+                  <h3 className="font-display text-lg font-semibold tracking-tight text-foreground">
                     Send a message
                   </h3>
                   <p className="mt-1 text-xs text-muted">
                     Validated with Zod &amp; submitted via{" "}
-                    <code className="rounded border border-border bg-black px-1.5 py-0.5 font-mono text-[11px] text-foreground">
+                    <code className="rounded border border-border bg-panel px-1.5 py-0.5 font-mono text-[11px] text-foreground">
                       /api/contact
                     </code>
                   </p>
@@ -453,7 +453,10 @@ export function Contact() {
                   )}
 
                   {submitState.status === "error" && (
-                    <div className="flex items-start gap-2.5 rounded-lg border border-red-500/35 bg-red-500/10 p-3.5 text-xs text-red-300">
+                    <div
+                      style={{ color: "var(--error-text)" }}
+                      className="flex items-start gap-2.5 rounded-lg border border-red-500/35 bg-red-500/10 p-3.5 text-xs"
+                    >
                       <AlertCircle
                         className="mt-0.5 h-4 w-4 shrink-0"
                         aria-hidden="true"
@@ -476,7 +479,7 @@ export function Contact() {
                   <button
                     type="submit"
                     disabled={submitState.status === "submitting"}
-                    className="btn-sheen inline-flex h-10 cursor-pointer items-center justify-center gap-2 rounded-lg bg-foreground px-5 text-sm font-medium text-background transition-colors hover:bg-white disabled:cursor-not-allowed disabled:opacity-60"
+                    className="btn-sheen inline-flex h-10 cursor-pointer items-center justify-center gap-2 rounded-lg bg-foreground px-5 text-sm font-medium text-background transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
                   >
                     {submitState.status === "submitting" ? (
                       <>
