@@ -9,6 +9,7 @@ import {
   TrendingUp,
 } from "lucide-react";
 import { PROFILE, PROJECTS } from "@/data/portfolio";
+import { GitHubShowcase } from "./GitHubShowcase";
 import {
   BlueprintCrosshair,
   Reveal,
@@ -26,9 +27,9 @@ export function Projects() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
           index="04"
-          eyebrow="Projects"
+          eyebrow="Projects & Open Source"
           title="Selected engineering work"
-          description="Practical web and software projects focused on clean structure, accessibility, and measurable impact."
+          description="Featured web engineering and live public repositories synced directly from GitHub."
         />
 
         <div className="space-y-6">
@@ -231,29 +232,8 @@ export function Projects() {
             </Reveal>
           ))}
 
-          {/* Subtle future-work hairline slot */}
-          <Reveal delay={0.08}>
-            <div className="flex flex-col items-start justify-between gap-4 rounded-2xl border border-dashed border-border-strong/60 bg-background-alt p-5 sm:flex-row sm:items-center sm:px-7">
-              <div>
-                <p className="font-mono text-xs text-foreground">
-                  Additional builds in progress
-                </p>
-                <p className="mt-1 text-sm text-subtle">
-                  Exploring relational database projects, Power BI analytics
-                  dashboards, and AI-assisted utilities during MCA.
-                </p>
-              </div>
-              <a
-                href={PROFILE.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-border bg-surface px-3.5 py-2 font-mono text-xs text-foreground transition-colors hover:border-border-strong hover:bg-surface-elevated"
-              >
-                <span>Follow on GitHub</span>
-                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-              </a>
-            </div>
-          </Reveal>
+          {/* Live GitHub repositories & telemetry */}
+          <GitHubShowcase />
         </div>
       </div>
 
