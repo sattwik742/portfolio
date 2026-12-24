@@ -95,12 +95,18 @@ interface GraphQLResponse {
   errors?: { message?: string }[];
 }
 
+function normalizeLeetCodeUsername(raw: string): string {
+  const trimmed = raw.trim();
+  const urlMatch = trimmed.match(/leetcode\.com\/(?:u\/)?([^/?#]+)/i);
+  return (urlMatch?.[1] ?? trimmed).replace(/^@/, "").trim();
+}
+
 export async function GET() {
-  const username = (
+  const rawUsername =
     process.env.NEXT_PUBLIC_LEETCODE_USERNAME ||
     process.env.LEETCODE_USERNAME ||
-    PROFILE.leetcodeUsername
-  ).trim();
+    PROFILE.leetcodeUsername;
+  const username = normalizeLeetCodeUsername(rawUsername);
 
   if (!/^[a-zA-Z0-9_-]{1,32}$/.test(username)) {
     return NextResponse.json(

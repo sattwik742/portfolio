@@ -17,7 +17,6 @@ import type { LeetCodeDashboardData } from "@/app/api/leetcode/route";
 import { PROFILE } from "@/data/portfolio";
 import {
   BlueprintCrosshair,
-  Reveal,
   SectionHeader,
   SpotlightCard,
 } from "./MotionPrimitives";
@@ -314,7 +313,11 @@ export function LeetCodeDashboard() {
 
         {/* Graceful error / unconfigured handle state */}
         {!loading && error && (
-          <Reveal>
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+          >
             <SpotlightCard className="p-8 text-center sm:p-10">
               <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl border border-amber-500/30 bg-amber-500/10 text-amber-600 dark:text-amber-400">
                 <AlertCircle className="h-5 w-5" aria-hidden="true" />
@@ -348,12 +351,16 @@ export function LeetCodeDashboard() {
                 </a>
               </div>
             </SpotlightCard>
-          </Reveal>
+          </motion.div>
         )}
 
         {/* Live Data Dashboard */}
         {!loading && !error && data && (
-          <Reveal>
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+          >
             <div className="space-y-4">
               {/* Top row: Ring + Difficulty Bars + Key Metrics */}
               <div className="grid gap-4 lg:grid-cols-12">
@@ -467,8 +474,7 @@ export function LeetCodeDashboard() {
                           <div className="h-2 w-full overflow-hidden rounded-full bg-surface-elevated">
                             <motion.div
                               initial={{ width: 0 }}
-                              whileInView={{ width: `${pct}%` }}
-                              viewport={{ once: true }}
+                              animate={{ width: `${pct}%` }}
                               transition={{
                                 duration: 0.75,
                                 delay: idx * 0.08,
@@ -624,7 +630,7 @@ export function LeetCodeDashboard() {
                 )}
               </SpotlightCard>
             </div>
-          </Reveal>
+          </motion.div>
         )}
       </div>
 
