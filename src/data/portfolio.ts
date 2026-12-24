@@ -22,12 +22,12 @@ export interface SkillCategory {
   id: string;
   title: string;
   iconName:
-    | "code"
-    | "database"
-    | "barChart"
-    | "wrench"
-    | "server"
-    | "cpu";
+  | "code"
+  | "database"
+  | "barChart"
+  | "wrench"
+  | "server"
+  | "cpu";
   description: string;
   skills: string[];
 }
@@ -67,7 +67,7 @@ export const SITE_URL =
 export const PROFILE = {
   name: "Sattwik Sinha Mahapatra",
   initials: "SS",
-  role: "MCA Student & Aspiring Software / Data Engineer",
+  role: "MCA Student & Aspiring Java Backend Developer",
   headline: "Building reliable software, structured data systems & crisp web experiences.",
   location: "Kolkata, West Bengal, India",
   email: "sattwik211@gmail.com",
@@ -131,7 +131,7 @@ export const EDUCATION: EducationItem[] = [
     scoreValue: "8.07/10",
     scorePercent: 80.7,
     highlight:
-      "Built core foundations in programming, relational databases, operating systems, and software engineering.",
+      "Built core foundations in programming, DBMS, operating systems, and software engineering.",
   },
   {
     id: "class-xii",

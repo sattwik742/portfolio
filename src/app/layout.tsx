@@ -45,6 +45,20 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: PROFILE.name }],
   creator: PROFILE.name,
+  icons: {
+    icon: [
+      { url: "/images/favicon.png?v=2", type: "image/png", sizes: "128x128" },
+      { url: "/favicon.ico?v=2", type: "image/x-icon" },
+    ],
+    shortcut: "/images/favicon.png?v=2",
+    apple: [
+      {
+        url: "/images/apple-touch-icon.png?v=2",
+        sizes: "180x180",
+        type: "image/png",
+      },
+    ],
+  },
   openGraph: {
     type: "website",
     locale: "en_IN",
