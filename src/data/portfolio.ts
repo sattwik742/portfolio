@@ -51,6 +51,8 @@ export interface CertificateItem {
   credentialNote: string;
   verificationHint: string;
   verificationUrl?: string;
+  embedUrl?: string;
+  credentialId?: string;
   skillsCovered: string[];
 }
 
@@ -232,10 +234,13 @@ export const CERTIFICATES: CertificateItem[] = [
     date: "Dec 2026",
     year: "2026",
     category: "Programming",
+    credentialId: "3fbb2de79ade",
+    verificationUrl: "https://www.hackerrank.com/certificates/3fbb2de79ade",
+    embedUrl: "https://www.hackerrank.com/certificates/iframe/3fbb2de79ade",
     credentialNote:
       "Validated foundational proficiency in Java syntax, classes, object-oriented principles, data structures, and core exception handling.",
     verificationHint:
-      "Verified via HackerRank skill certification. Attach your public verification URL in src/data/portfolio.ts.",
+      "Official HackerRank certificate ID 3fbb2de79ade — preview live or open on HackerRank.",
     skillsCovered: ["Java", "OOP", "Classes & Interfaces", "Problem Solving"],
   },
   {
@@ -245,10 +250,13 @@ export const CERTIFICATES: CertificateItem[] = [
     date: "Dec 2026",
     year: "2026",
     category: "Programming",
+    credentialId: "6f16e0b7398e",
+    verificationUrl: "https://www.hackerrank.com/certificates/6f16e0b7398e",
+    embedUrl: "https://www.hackerrank.com/certificates/iframe/6f16e0b7398e",
     credentialNote:
       "Assessed core Python competencies covering scalar types, operators, control flow, collections, functions, and modular problem solving.",
     verificationHint:
-      "Verified via HackerRank skill certification. Attach your public verification URL in src/data/portfolio.ts.",
+      "Official HackerRank certificate ID 6f16e0b7398e — preview live or open on HackerRank.",
     skillsCovered: ["Python", "Collections", "Control Flow", "Algorithms"],
   },
   {
@@ -258,10 +266,13 @@ export const CERTIFICATES: CertificateItem[] = [
     date: "Dec 2024",
     year: "2024",
     category: "Frontend",
+    credentialId: "fb11cbbd3c44",
+    verificationUrl: "https://www.hackerrank.com/certificates/fb11cbbd3c44",
+    embedUrl: "https://www.hackerrank.com/certificates/iframe/fb11cbbd3c44",
     credentialNote:
       "Demonstrated practical styling fundamentals including selectors, box model, cascading specificity, flexbox/grid layouts, and responsive design.",
     verificationHint:
-      "Completed in December 2024. Attach your public HackerRank URL in src/data/portfolio.ts.",
+      "Official HackerRank certificate ID fb11cbbd3c44 — preview live or open on HackerRank.",
     skillsCovered: ["CSS", "Layouts", "Responsive Styling", "Selectors"],
   },
   {
@@ -271,10 +282,13 @@ export const CERTIFICATES: CertificateItem[] = [
     date: "June 2024",
     year: "2024",
     category: "Databases",
+    credentialId: "36b2cd5d4dfc",
+    verificationUrl: "https://www.hackerrank.com/certificates/36b2cd5d4dfc",
+    embedUrl: "https://www.hackerrank.com/certificates/iframe/36b2cd5d4dfc",
     credentialNote:
       "Validated foundational proficiency in SQL querying including filtering, aggregations, sorting, grouping, and relational table joins.",
     verificationHint:
-      "Completed in June 2024. Attach your public HackerRank URL in src/data/portfolio.ts.",
+      "Official HackerRank certificate ID 36b2cd5d4dfc — preview live or open on HackerRank.",
     skillsCovered: ["SQL", "Joins", "Aggregations", "Relational Queries"],
   },
   {
@@ -284,10 +298,13 @@ export const CERTIFICATES: CertificateItem[] = [
     date: "April 2024",
     year: "2024",
     category: "Programming",
+    credentialId: "CTHXMTAKAFKT",
+    verificationUrl:
+      "https://www.coursera.org/account/accomplishments/certificate/CTHXMTAKAFKT",
     credentialNote:
       "Hands-on Google curriculum covering Python syntax, loops, strings, lists, dictionaries, object-oriented basics, and automation scripting.",
     verificationHint:
-      "Completed in April 2024. Attach your shareable Coursera URL in src/data/portfolio.ts.",
+      "Official Coursera credential ID CTHXMTAKAFKT — Coursera blocks iframe embedding, so open the verified link directly.",
     skillsCovered: ["Python Fundamentals", "Data Structures", "Scripting"],
   },
 ];
