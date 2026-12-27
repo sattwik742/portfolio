@@ -472,10 +472,13 @@ export function Contact() {
 
                 <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:items-center sm:justify-between">
                   <p className="text-[11px] text-subtle">
-                    Supports Formspree relay via{" "}
-                    <code className="font-mono text-muted">
-                      FORMSPREE_ENDPOINT
-                    </code>
+                    Direct email also available at{" "}
+                    <a
+                      href={`mailto:${PROFILE.email}`}
+                      className="font-mono text-muted transition-colors hover:text-foreground"
+                    >
+                      {PROFILE.email}
+                    </a>
                     .
                   </p>
                   <button

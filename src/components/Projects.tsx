@@ -105,7 +105,7 @@ export function Projects() {
                         className="btn-sheen inline-flex h-10 shrink-0 items-center gap-1.5 rounded-lg bg-foreground px-4 text-xs font-medium text-background transition-opacity hover:opacity-90"
                       >
                         <span>
-                          {project.liveUrl ? "Visit Live Site" : "View on GitHub"}
+                          {project.liveUrl ? "Visit" : "View Code"}
                         </span>
                         <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                       </a>
@@ -162,7 +162,7 @@ export function Projects() {
                           />
                         </div>
                         <span className="rounded-md border border-border bg-background px-2.5 py-0.5 font-mono text-[10px] text-subtle">
-                          kdevs-club.vercel.app
+                          k-devs-club.vercel.app
                         </span>
                         <Layers
                           className="h-3.5 w-3.5 text-subtle"

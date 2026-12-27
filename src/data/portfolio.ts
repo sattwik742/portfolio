@@ -220,6 +220,7 @@ export const PROJECTS: ProjectItem[] = [
       "Collaborated with club stakeholders to gather requirements, take initiative on feature updates, and deliver a user-focused digital platform.",
     ],
     deployment: "Vercel",
+    liveUrl: "https://k-devs-club.vercel.app/",
   },
 ];
 
