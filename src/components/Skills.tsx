@@ -4,11 +4,10 @@ import type { ComponentType, MouseEvent } from "react";
 import Link from "next/link";
 import {
   ArrowUpRight,
-  BarChart3,
   Code2,
   Cpu,
   Database,
-  Server,
+  Layout,
   Wrench,
 } from "lucide-react";
 import { SKILL_CATEGORIES, type SkillCategory } from "@/data/portfolio";
@@ -23,10 +22,9 @@ const ICON_MAP: Record<
   ComponentType<{ className?: string; "aria-hidden"?: boolean }>
 > = {
   code: Code2,
+  layout: Layout,
   database: Database,
-  barChart: BarChart3,
   wrench: Wrench,
-  server: Server,
   cpu: Cpu,
 };
 
@@ -53,7 +51,7 @@ export function Skills() {
             index="02"
             eyebrow="Skills"
             title="Technical stack & CS fundamentals"
-            description="Languages, relational data tooling, analytics workflows, and core computer science subjects."
+            description="Structured overview across programming languages, frontend web technologies, relational databases, tooling, and core computer science subjects."
           />
           <Link
             href="/dashboard"
@@ -68,21 +66,24 @@ export function Skills() {
           </Link>
         </div>
 
-        {/* Hairline 1px-border bento grid with per-cell spotlight */}
+        {/* Perfectly symmetrical 6-col hairline bento: Row 1 (2+2+2), Row 2 (3+3) */}
         <Reveal>
           <div className="card-rim card-shadow overflow-hidden rounded-2xl border border-border bg-border">
-            <div className="grid gap-px md:grid-cols-2 lg:grid-cols-3">
+            <div className="grid gap-px md:grid-cols-2 lg:grid-cols-6">
               {SKILL_CATEGORIES.map((category, idx) => {
                 const Icon = ICON_MAP[category.iconName];
-                const isWide = category.id === "core";
+                const spanClass =
+                  idx < 3
+                    ? "lg:col-span-2"
+                    : idx === 4
+                      ? "md:col-span-2 lg:col-span-3"
+                      : "lg:col-span-3";
 
                 return (
                   <article
                     key={category.id}
                     onMouseMove={handleCellMove}
-                    className={`spotlight-card group relative flex flex-col bg-surface p-6 transition-colors duration-300 hover:bg-surface-elevated sm:p-7 ${
-                      isWide ? "md:col-span-2 lg:col-span-3" : ""
-                    }`}
+                    className={`spotlight-card group relative flex flex-col bg-surface p-6 transition-colors duration-300 hover:bg-surface-elevated sm:p-7 ${spanClass}`}
                   >
                     <div className="relative z-10 flex h-full flex-col">
                       <div className="flex items-start justify-between gap-4">
@@ -102,11 +103,7 @@ export function Skills() {
                         {category.description}
                       </p>
 
-                      <ul
-                        className={`mt-6 flex flex-wrap gap-2 ${
-                          isWide ? "max-w-4xl" : ""
-                        }`}
-                      >
+                      <ul className="mt-6 flex flex-wrap gap-2">
                         {category.skills.map((skill) => (
                           <li
                             key={skill}

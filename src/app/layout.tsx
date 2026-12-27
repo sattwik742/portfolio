@@ -38,7 +38,7 @@ export const metadata: Metadata = {
     template: `%s | ${PROFILE.name}`,
   },
   description:
-    "Personal portfolio of Sattwik Sinha Mahapatra, an MCA student in Kolkata skilled in Java, Python, SQL, PostgreSQL, Power BI, Microsoft Excel, and computer science fundamentals.",
+    "Personal portfolio of Sattwik Sinha Mahapatra, an MCA student in Kolkata skilled in Java, Python, HTML, CSS, JavaScript, PostgreSQL, MySQL, Oracle, Docker, and CS fundamentals.",
   keywords: [
     "Sattwik Sinha Mahapatra",
     "MCA Student",
@@ -47,10 +47,13 @@ export const metadata: Metadata = {
     "RCC Institute of Information Technology",
     "Java",
     "Python",
+    "HTML",
+    "CSS",
+    "JavaScript",
     "PostgreSQL",
-    "SQL",
-    "Power BI",
-    "Microsoft Excel",
+    "MySQL",
+    "Oracle",
+    "Docker",
     "Kolkata",
   ],
   authors: [{ name: PROFILE.name }],
@@ -76,13 +79,13 @@ export const metadata: Metadata = {
     siteName: `${PROFILE.name} Portfolio`,
     title: `${PROFILE.name} — MCA Student & Developer Portfolio`,
     description:
-      "MCA student specializing in programming, relational databases, analytics (Power BI & Excel), and AI-driven problem solving.",
+      "MCA student with strong CS fundamentals (DSA, OOP, DBMS, OS, Networking) and hands-on responsive web development experience.",
   },
   twitter: {
     card: "summary_large_image",
     title: `${PROFILE.name} — Portfolio`,
     description:
-      "MCA student skilled in Java, Python, SQL, PostgreSQL, Power BI, and computer science fundamentals.",
+      "MCA student skilled in Java, Python, HTML/CSS/JS, PostgreSQL, MySQL, Oracle, and Docker.",
   },
   robots: {
     index: true,

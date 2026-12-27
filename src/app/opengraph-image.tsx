@@ -78,8 +78,8 @@ export default function OpenGraphImage() {
             color: "#71717a",
           }}
         >
-          <span>Java · Python · PostgreSQL · Power BI · Excel</span>
-          <span style={{ color: "#ededed" }}>MCA CGPA 8.19/10</span>
+          <span>Java · Python · HTML/CSS/JS · PostgreSQL · MySQL · Oracle</span>
+          <span style={{ color: "#ededed" }}>MCA CGPA 8.19</span>
         </div>
       </div>
     ),

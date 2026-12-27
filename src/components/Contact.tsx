@@ -144,7 +144,7 @@ export function Contact() {
           index="05"
           eyebrow="Contact"
           title="Let's build or collaborate"
-          description="Open to internships, entry-level software and data roles, and technical collaborations. Reach out directly or send a validated message below."
+          description="Seeking entry-level software engineering roles and internships. Reach out directly or send a validated message below."
         />
 
         <div className="grid gap-6 lg:grid-cols-12">

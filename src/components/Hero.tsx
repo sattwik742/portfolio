@@ -123,7 +123,7 @@ export function Hero() {
             <span aria-hidden="true" className="mx-2.5 text-border-strong">
               /
             </span>
-            <span>MCA &apos;27 · KIIT</span>
+            <span>MCA · KIIT (2025 – Ongoing)</span>
           </motion.p>
 
           <TextGenerateEffect
@@ -335,14 +335,14 @@ export function Hero() {
                         <p className="pl-4 text-muted">
                           education:{" "}
                           <span className="text-foreground">
-                            &quot;MCA · KIIT (2027)&quot;
+                            &quot;MCA · KIIT (2025 – Ongoing)&quot;
                           </span>
                           ,
                         </p>
                         <p className="pl-4 text-muted">
                           languages: [
                           <span className="text-foreground">
-                            &quot;Java (SE)&quot;
+                            &quot;Java&quot;
                           </span>
                           ,{" "}
                           <span className="text-foreground">
@@ -351,26 +351,49 @@ export function Hero() {
                           ],
                         </p>
                         <p className="pl-4 text-muted">
-                          data: [
+                          web: [
+                          <span className="text-foreground">
+                            &quot;HTML&quot;
+                          </span>
+                          ,{" "}
+                          <span className="text-foreground">
+                            &quot;CSS&quot;
+                          </span>
+                          ,{" "}
+                          <span className="text-foreground">
+                            &quot;JavaScript&quot;
+                          </span>
+                          ],
+                        </p>
+                        <p className="pl-4 text-muted">
+                          databases: [
                           <span className="text-foreground">
                             &quot;PostgreSQL&quot;
                           </span>
                           ,{" "}
                           <span className="text-foreground">
-                            &quot;Power BI&quot;
+                            &quot;MySQL&quot;
                           </span>
                           ,{" "}
                           <span className="text-foreground">
-                            &quot;Excel&quot;
+                            &quot;Oracle&quot;
                           </span>
                           ],
                         </p>
                         <p className="pl-4 text-muted">
-                          interests:{" "}
+                          tools: [
                           <span className="text-foreground">
-                            &quot;AI · Data · Databases&quot;
+                            &quot;Git&quot;
                           </span>
-                          ,
+                          ,{" "}
+                          <span className="text-foreground">
+                            &quot;Docker&quot;
+                          </span>
+                          ,{" "}
+                          <span className="text-foreground">
+                            &quot;Vercel&quot;
+                          </span>
+                          ],
                         </p>
                         <p className="text-subtle">{"} as const;"}</p>
                       </div>
@@ -443,29 +466,29 @@ export function Hero() {
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -6 }}
                       transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-                      className="grid gap-px bg-border sm:grid-cols-2"
+                      className="divide-y divide-border bg-surface"
                     >
                       {CERTIFICATES.map((cert) => (
                         <a
                           key={cert.id}
                           href="#certificates"
-                          className="group flex flex-col justify-between bg-surface p-5 transition-colors hover:bg-surface-elevated sm:p-6"
+                          className="group flex flex-col justify-between gap-2 px-5 py-3.5 transition-colors hover:bg-surface-elevated sm:flex-row sm:items-center sm:px-6"
                         >
-                          <div className="flex items-start justify-between gap-3">
-                            <span className="font-mono text-[10px] tracking-wider text-subtle uppercase">
-                              {cert.issuer} · {cert.date}
-                            </span>
+                          <div className="min-w-0">
+                            <p className="truncate font-display text-sm font-semibold tracking-tight text-foreground">
+                              {cert.title}
+                            </p>
+                            <p className="font-mono text-[11px] text-muted">
+                              {cert.issuer} · {cert.category}
+                            </p>
+                          </div>
+                          <div className="flex shrink-0 items-center gap-2 font-mono text-[11px] text-subtle tabular-nums">
+                            <span>{cert.date}</span>
                             <ArrowUpRight
-                              className="h-3.5 w-3.5 shrink-0 text-subtle transition-colors group-hover:text-foreground"
+                              className="h-3.5 w-3.5 transition-colors group-hover:text-foreground"
                               aria-hidden="true"
                             />
                           </div>
-                          <p className="mt-3 font-display text-[15px] font-semibold tracking-tight text-foreground">
-                            {cert.title}
-                          </p>
-                          <p className="mt-1 font-mono text-[11px] text-muted">
-                            {cert.category}
-                          </p>
                         </a>
                       ))}
                     </motion.div>

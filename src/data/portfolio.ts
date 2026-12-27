@@ -21,13 +21,7 @@ export interface EducationItem {
 export interface SkillCategory {
   id: string;
   title: string;
-  iconName:
-  | "code"
-  | "database"
-  | "barChart"
-  | "wrench"
-  | "server"
-  | "cpu";
+  iconName: "code" | "layout" | "database" | "wrench" | "cpu";
   description: string;
   skills: string[];
 }
@@ -62,19 +56,20 @@ export interface CertificateItem {
 
 export const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ||
-  "https://sattwik-portfolio.vercel.app";
+  "https://sattwik-portfolio.netlify.app";
 
 export const PROFILE = {
   name: "Sattwik Sinha Mahapatra",
   initials: "SS",
-  role: "MCA Student & Aspiring Java Backend Developer",
-  headline: "Building reliable software, structured data systems & crisp web experiences.",
+  role: "MCA Student & Aspiring Software Engineer",
+  headline:
+    "Strong CS fundamentals, responsive web engineering & growing full-stack toolkit.",
   location: "Kolkata, West Bengal, India",
   email: "sattwik211@gmail.com",
   resumeUrl: "/resume.pdf",
   phone: "+91-6289073480",
   phoneHref: "tel:+916289073480",
-  availability: "Open to Internships & Entry-Level Roles",
+  availability: "Open to Entry-Level Roles & Internships",
   githubUrl:
     process.env.NEXT_PUBLIC_GITHUB_URL || "https://github.com/sattwik742",
   linkedinUrl:
@@ -83,17 +78,17 @@ export const PROFILE = {
   leetcodeUsername:
     process.env.NEXT_PUBLIC_LEETCODE_USERNAME || "sattwik211",
   summary:
-    "Motivated Master of Computer Applications (MCA) student with a strong foundation in programming, data structures, relational databases, and computer science fundamentals. Skilled in Python, Java, SQL, and data analytics tools such as Power BI and Microsoft Excel, with strong analytical and problem-solving abilities and a keen interest in artificial intelligence, data-driven decision-making, and database technologies.",
+    "Master of Computer Applications (MCA) student with a solid foundation in Data Structures & Algorithms, OOP, DBMS, Operating Systems, and Computer Networking. Hands-on experience in building and deploying responsive websites using HTML, CSS, JavaScript, and Git. Seeking an entry-level role to apply strong CS fundamentals and a fast-growing technical toolkit to real-world engineering problems.",
   focusAreas: [
-    "Relational Databases & SQL",
-    "AI & Data-Driven Decision Making",
-    "Java & Python Engineering",
-    "Analytics with Power BI & Excel",
+    "Data Structures & Algorithms",
+    "Relational Databases (PostgreSQL, MySQL, Oracle)",
+    "Responsive Frontend Engineering",
+    "Java & Python Development",
   ],
   quickMetrics: [
-    { label: "MCA CGPA", value: "8.19/10", detail: "KIIT · Ongoing" },
-    { label: "BCA CGPA", value: "8.07/10", detail: "RCCIIT · 2025" },
-    { label: "Certifications", value: "04", detail: "Oracle, Google, SQL, Python" },
+    { label: "MCA CGPA", value: "8.19", detail: "KIIT · 2025 – Ongoing" },
+    { label: "BCA CGPA", value: "8.07", detail: "RCCIIT · 2022 – 2025" },
+    { label: "Certifications", value: "05", detail: "HackerRank & Coursera" },
     { label: "Club Impact", value: "+20%", detail: "Student engagement" },
   ],
 } as const;
@@ -113,50 +108,50 @@ export const EDUCATION: EducationItem[] = [
     degree: "Master of Computer Applications (MCA)",
     shortDegree: "MCA",
     institution: "Kalinga Institute of Industrial Technology",
-    period: "2025 – 2027",
+    period: "2025 – Ongoing",
     year: "2027",
     status: "Ongoing",
     scoreLabel: "CGPA",
-    scoreValue: "8.19/10",
+    scoreValue: "8.19",
     scorePercent: 81.9,
     highlight:
-      "Focusing on advanced DBMS, system design, algorithms, and applied artificial intelligence.",
+      "Deepening expertise in Data Structures & Algorithms, DBMS, Operating Systems, Computer Networking, and Software Engineering.",
   },
   {
     id: "bca",
-    degree: "Bachelor of Computer Applications (BCA)",
+    degree: "Bachelor's of Computer Applications (BCA)",
     shortDegree: "BCA",
     institution: "RCC Institute of Information Technology",
     period: "2022 – 2025",
     year: "2025",
     status: "Completed",
     scoreLabel: "CGPA",
-    scoreValue: "8.07/10",
+    scoreValue: "8.07",
     scorePercent: 80.7,
     highlight:
-      "Built core foundations in programming, DBMS, operating systems, and software engineering.",
+      "Built strong core foundations in Java, Python, OOP, relational databases, and web application development.",
   },
   {
     id: "class-xii",
     degree: "Higher Secondary (Class XII)",
     shortDegree: "Class XII",
     institution: "Baranagar Narendranath Vidyamandir",
-    period: "2021",
+    period: "2019 – 2021",
     year: "2021",
     status: "Completed",
-    scoreLabel: "Score",
-    scoreValue: "87.4%",
+    scoreLabel: "Percentage",
+    scoreValue: "87.40%",
     scorePercent: 87.4,
   },
   {
     id: "class-x",
     degree: "Secondary (Class X)",
     shortDegree: "Class X",
-    institution: "Baranagore Ramkrishna Mission Ashrama High School",
+    institution: "Baranagore Ramakrishna Mission Ashrama High School",
     period: "2019",
     year: "2019",
     status: "Completed",
-    scoreLabel: "Score",
+    scoreLabel: "Percentage",
     scoreValue: "88.57%",
     scorePercent: 88.57,
   },
@@ -167,50 +162,42 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
     id: "languages",
     title: "Languages",
     iconName: "code",
-    description: "Core programming languages for application logic and scripting.",
-    skills: ["Java (SE)", "Python (Basic)"],
+    description: "Core programming languages for logic, problem solving, and scripting.",
+    skills: ["Java", "Python"],
   },
   {
-    id: "database",
-    title: "Database",
+    id: "frontend",
+    title: "Frontend",
+    iconName: "layout",
+    description: "Building responsive, accessible, modular web interfaces.",
+    skills: ["HTML", "CSS", "JavaScript"],
+  },
+  {
+    id: "databases",
+    title: "Databases",
     iconName: "database",
-    description: "Schema modeling, normalization, and structured SQL querying.",
-    skills: ["PostgreSQL", "Relational Databases"],
-  },
-  {
-    id: "analytics",
-    title: "Data Analytics",
-    iconName: "barChart",
-    description: "Turning structured datasets into clear, actionable insights.",
-    skills: ["Power BI", "Microsoft Excel"],
+    description: "Relational modeling, SQL querying, and database management.",
+    skills: ["PostgreSQL", "MySQL", "Oracle"],
   },
   {
     id: "tools",
-    title: "Development Tools",
+    title: "Tools & Platforms",
     iconName: "wrench",
-    description: "Version control workflows and daily engineering environment.",
-    skills: ["Git", "GitHub", "VS Code"],
-  },
-  {
-    id: "platforms",
-    title: "Platforms",
-    iconName: "server",
-    description: "Operating environments and modern static/full-stack hosting.",
-    skills: ["Linux", "Netlify", "Vercel"],
+    description: "Version control, containerization, OS environments, and cloud deployment.",
+    skills: ["Git", "GitHub", "Linux", "Docker", "VS Code", "Vercel", "Netlify"],
   },
   {
     id: "core",
-    title: "Core Subjects",
+    title: "CS Fundamentals",
     iconName: "cpu",
-    description: "Academic computer science fundamentals powering reliable systems.",
+    description: "Core computer science foundations powering reliable software systems.",
     skills: [
       "Data Structures & Algorithms",
-      "OOPS",
+      "OOP",
       "DBMS",
-      "Computer Networks",
       "Operating Systems",
+      "Computer Networking",
       "Software Engineering",
-      "System Design",
     ],
   },
 ];
@@ -218,50 +205,63 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
 export const PROJECTS: ProjectItem[] = [
   {
     id: "kdevs-club-website",
-    title: "K{devs} Coding Club Website",
+    title: "Coding Club Website — K{devs}",
     badge: "Live Project",
-    role: "Design & Front-End Development",
+    role: "Design, Development & Deployment",
     summary:
-      "Designed and developed a responsive coding club website to centralize resources, event updates, and member recruitment, increasing student engagement by 20% by improving information accessibility and streamlining recruitment workflows. Built with cross-device responsiveness across desktop, tablet, and mobile and deployed on Netlify.",
+      "Designed, developed, and maintained a responsive website with modular components centralizing club resources, event updates, and member recruitment. Boosted student engagement by 20% by making information easier to find and streamlining the recruitment process, deployed continuously on Vercel.",
     impactMetric: "+20%",
-    impactLabel: "Student engagement increase",
-    stack: ["HTML5", "CSS3", "JavaScript", "Netlify"],
+    impactLabel: "Student engagement boost",
+    stack: ["HTML", "CSS", "JavaScript", "Git", "Vercel"],
     highlights: [
-      "Centralized learning resources, club announcements, and upcoming event updates in one structured portal.",
-      "Streamlined member recruitment workflows to improve information accessibility for students.",
-      "Engineered responsive layouts verified across desktop, tablet, and mobile viewports.",
-      "Deployed on Netlify for fast, reliable static hosting and continuous updates.",
+      "Designed, developed, and maintained a responsive website with modular components centralizing club resources, event updates, and member recruitment.",
+      "Boosted student engagement by 20% by making information easier to find and streamlining the recruitment process.",
+      "Managed version control and continuous deployment through Vercel ensuring reliable performance across desktop, tablet, and mobile.",
+      "Collaborated with club stakeholders to gather requirements, take initiative on feature updates, and deliver a user-focused digital platform.",
     ],
-    deployment: "Netlify",
+    deployment: "Vercel",
   },
 ];
 
 export const CERTIFICATES: CertificateItem[] = [
   {
-    id: "oracle-ai-db",
-    title: "Oracle AI Database Certified Foundations Associate",
-    issuer: "Oracle",
-    date: "July 2026",
+    id: "java-basic",
+    title: "Java (Basic) Certificate",
+    issuer: "HackerRank",
+    date: "Dec 2026",
     year: "2026",
-    category: "Database & AI",
+    category: "Programming",
     credentialNote:
-      "Foundational certification covering modern relational database architecture, SQL concepts, and AI-assisted database capabilities within the Oracle ecosystem.",
+      "Validated foundational proficiency in Java syntax, classes, object-oriented principles, data structures, and core exception handling.",
     verificationHint:
-      "Official credential verification link can be configured in src/data/portfolio.ts once shared publicly.",
-    skillsCovered: ["Relational Databases", "Oracle Database", "SQL", "AI Foundations"],
+      "Verified via HackerRank skill certification. Attach your public verification URL in src/data/portfolio.ts.",
+    skillsCovered: ["Java", "OOP", "Classes & Interfaces", "Problem Solving"],
   },
   {
-    id: "google-prompting-essentials",
-    title: "Google Prompting Essentials",
-    issuer: "Google",
-    date: "July 2026",
+    id: "python-basic",
+    title: "Python (Basic) Certificate",
+    issuer: "HackerRank",
+    date: "Dec 2026",
     year: "2026",
-    category: "Applied AI",
+    category: "Programming",
     credentialNote:
-      "Completed Google's structured prompting curriculum focused on writing clear, iterative prompts to accelerate analytical, writing, and problem-solving workflows.",
+      "Assessed core Python competencies covering scalar types, operators, control flow, collections, functions, and modular problem solving.",
     verificationHint:
-      "Official certificate URL can be attached in src/data/portfolio.ts for direct one-click verification.",
-    skillsCovered: ["Prompt Engineering", "Structured Thinking", "AI Workflows"],
+      "Verified via HackerRank skill certification. Attach your public verification URL in src/data/portfolio.ts.",
+    skillsCovered: ["Python", "Collections", "Control Flow", "Algorithms"],
+  },
+  {
+    id: "css-basic",
+    title: "CSS (Basic) Certificate",
+    issuer: "HackerRank",
+    date: "Dec 2024",
+    year: "2024",
+    category: "Frontend",
+    credentialNote:
+      "Demonstrated practical styling fundamentals including selectors, box model, cascading specificity, flexbox/grid layouts, and responsive design.",
+    verificationHint:
+      "Completed in December 2024. Attach your public HackerRank URL in src/data/portfolio.ts.",
+    skillsCovered: ["CSS", "Layouts", "Responsive Styling", "Selectors"],
   },
   {
     id: "sql-basic",
@@ -269,24 +269,24 @@ export const CERTIFICATES: CertificateItem[] = [
     issuer: "HackerRank",
     date: "June 2024",
     year: "2024",
-    category: "Database",
+    category: "Databases",
     credentialNote:
-      "Validated foundational proficiency in SQL querying including filtering, aggregations, sorting, and relational table joins.",
+      "Validated foundational proficiency in SQL querying including filtering, aggregations, sorting, grouping, and relational table joins.",
     verificationHint:
-      "Skill assessment badge completed in June 2024. Add the public credential link in src/data/portfolio.ts.",
-    skillsCovered: ["SQL Queries", "Joins & Aggregations", "Relational Logic"],
+      "Completed in June 2024. Attach your public HackerRank URL in src/data/portfolio.ts.",
+    skillsCovered: ["SQL", "Joins", "Aggregations", "Relational Queries"],
   },
   {
     id: "crash-course-python",
-    title: "Crash Course on Python",
-    issuer: "Google / Coursera",
+    title: "Crash Course on Python by Google",
+    issuer: "Coursera · Google",
     date: "April 2024",
     year: "2024",
     category: "Programming",
     credentialNote:
-      "Hands-on introduction to Python syntax, control flow, data structures, functions, and automation fundamentals for problem solving.",
+      "Hands-on Google curriculum covering Python syntax, loops, strings, lists, dictionaries, object-oriented basics, and automation scripting.",
     verificationHint:
-      "Completed in April 2024. Attach the shareable Coursera verification URL in src/data/portfolio.ts.",
+      "Completed in April 2024. Attach your shareable Coursera URL in src/data/portfolio.ts.",
     skillsCovered: ["Python Fundamentals", "Data Structures", "Scripting"],
   },
 ];
@@ -319,15 +319,24 @@ export function buildPersonJsonLd() {
     knowsAbout: [
       "Java",
       "Python",
-      "SQL",
+      "HTML",
+      "CSS",
+      "JavaScript",
       "PostgreSQL",
-      "Relational Databases",
-      "Power BI",
-      "Microsoft Excel",
+      "MySQL",
+      "Oracle",
+      "Docker",
+      "Git",
+      "GitHub",
+      "Linux",
+      "Vercel",
+      "Netlify",
       "Data Structures and Algorithms",
+      "OOP",
       "DBMS",
-      "System Design",
-      "Artificial Intelligence",
+      "Operating Systems",
+      "Computer Networking",
+      "Software Engineering",
     ],
     sameAs: [PROFILE.githubUrl, PROFILE.linkedinUrl],
   };

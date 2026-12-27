@@ -24,13 +24,20 @@ type FilterValue = "All" | "2026" | "2024";
 const FILTERS: FilterValue[] = ["All", "2026", "2024"];
 
 const ISSUER_BADGE: Record<string, { code: string; accent: string }> = {
-  "oracle-ai-db": {
-    code: "OR",
-    accent: "text-red-500 dark:text-red-400 border-red-500/30 bg-red-500/10",
+  "java-basic": {
+    code: "JV",
+    accent:
+      "text-orange-600 dark:text-orange-400 border-orange-500/30 bg-orange-500/10",
   },
-  "google-prompting-essentials": {
-    code: "G",
-    accent: "text-sky-600 dark:text-sky-400 border-sky-500/30 bg-sky-500/10",
+  "python-basic": {
+    code: "PY",
+    accent:
+      "text-amber-600 dark:text-amber-300 border-amber-500/30 bg-amber-500/10",
+  },
+  "css-basic": {
+    code: "CSS",
+    accent:
+      "text-violet-600 dark:text-violet-400 border-violet-500/30 bg-violet-500/10",
   },
   "sql-basic": {
     code: "SQL",
@@ -38,9 +45,8 @@ const ISSUER_BADGE: Record<string, { code: string; accent: string }> = {
       "text-emerald-600 dark:text-emerald-400 border-emerald-500/30 bg-emerald-500/10",
   },
   "crash-course-python": {
-    code: "PY",
-    accent:
-      "text-amber-600 dark:text-amber-300 border-amber-500/30 bg-amber-500/10",
+    code: "G",
+    accent: "text-sky-600 dark:text-sky-400 border-sky-500/30 bg-sky-500/10",
   },
 };
 
@@ -49,10 +55,8 @@ export function Certificates() {
   const [hoveredCertId, setHoveredCertId] = useState<string | null>(null);
   const [selected, setSelected] = useState<CertificateItem | null>(null);
 
-  const filteredCertificates =
-    filter === "All"
-      ? CERTIFICATES
-      : CERTIFICATES.filter((cert) => cert.year === filter);
+  const certs2026 = CERTIFICATES.filter((c) => c.year === "2026");
+  const certs2024 = CERTIFICATES.filter((c) => c.year === "2024");
 
   useEffect(() => {
     function handleKeyDown(e: KeyboardEvent) {
@@ -72,6 +76,16 @@ export function Certificates() {
     };
   }, [selected]);
 
+  const groups: { year: "2026" | "2024"; items: CertificateItem[]; cols: string }[] =
+    filter === "All"
+      ? [
+          { year: "2026", items: certs2026, cols: "sm:grid-cols-2" },
+          { year: "2024", items: certs2024, cols: "sm:grid-cols-2 lg:grid-cols-3" },
+        ]
+      : filter === "2026"
+        ? [{ year: "2026", items: certs2026, cols: "sm:grid-cols-2" }]
+        : [{ year: "2024", items: certs2024, cols: "sm:grid-cols-2 lg:grid-cols-3" }];
+
   return (
     <section
       id="certificates"
@@ -83,7 +97,7 @@ export function Certificates() {
             index="04"
             eyebrow="Certificates"
             title="Verified learning & credentials"
-            description="Industry-recognized foundations across AI databases, prompting, SQL querying, and Python programming."
+            description="HackerRank and Google / Coursera certifications validating Java, Python, CSS, and SQL fundamentals."
           />
 
           {/* Filter pills with smooth layoutId indicator */}
@@ -133,112 +147,130 @@ export function Certificates() {
           </div>
         </div>
 
-        {/* Certificate cards grid with Aceternity sliding hover effect */}
-        <motion.div
-          layout
+        {/* Structured Year-Grouped Certificate Grids (2-col 2026, 3-col 2024 — zero orphan gaps!) */}
+        <div
           onMouseLeave={() => setHoveredCertId(null)}
-          className="grid gap-4 sm:grid-cols-2"
+          className="space-y-8"
         >
           <AnimatePresence mode="popLayout">
-            {filteredCertificates.map((cert) => {
-              const badge = ISSUER_BADGE[cert.id] ?? {
-                code: "CR",
-                accent: "text-foreground border-border bg-panel",
-              };
+            {groups.map((group) => (
+              <motion.div
+                key={group.year}
+                layout
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+              >
+                <div className="mb-3 flex items-center gap-3">
+                  <span className="font-mono text-xs font-semibold tracking-wider text-foreground tabular-nums">
+                    {group.year}
+                  </span>
+                  <span className="h-px flex-1 bg-border" aria-hidden="true" />
+                  <span className="font-mono text-[11px] text-subtle tabular-nums">
+                    {String(group.items.length).padStart(2, "0")}{" "}
+                    {group.items.length === 1 ? "credential" : "credentials"}
+                  </span>
+                </div>
 
-              return (
-                <motion.div
-                  key={cert.id}
-                  layout
-                  initial={{ opacity: 0, y: 12 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, scale: 0.98 }}
-                  transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-                  onMouseEnter={() => setHoveredCertId(cert.id)}
-                  className="relative p-1.5"
-                >
-                  <AnimatePresence>
-                    {hoveredCertId === cert.id && (
-                      <motion.span
-                        layoutId="aceternity-cert-hover"
-                        initial={{ opacity: 0 }}
-                        animate={{
-                          opacity: 1,
-                          transition: { duration: 0.16 },
-                        }}
-                        exit={{
-                          opacity: 0,
-                          transition: { duration: 0.16, delay: 0.08 },
-                        }}
-                        className="pointer-events-none absolute inset-0 rounded-[1.35rem] bg-accent/10 ring-1 ring-accent/25"
-                      />
-                    )}
-                  </AnimatePresence>
-                  <SpotlightCard className="relative z-10 h-full p-6 sm:p-7">
-                    <div className="flex h-full flex-col justify-between">
-                      <div>
-                        <div className="flex items-start justify-between gap-4">
-                          <div
-                            className={`flex h-10 min-w-10 items-center justify-center rounded-xl border px-2 font-mono text-xs font-semibold tracking-tight ${badge.accent}`}
-                          >
-                            {badge.code}
-                          </div>
-                          <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-panel px-2.5 py-1 font-mono text-[11px] text-muted tabular-nums">
-                            <Calendar
-                              className="h-3 w-3 text-subtle"
-                              aria-hidden="true"
+                <div className={`grid gap-4 ${group.cols}`}>
+                  {group.items.map((cert) => {
+                    const badge = ISSUER_BADGE[cert.id] ?? {
+                      code: "CR",
+                      accent: "text-foreground border-border bg-panel",
+                    };
+
+                    return (
+                      <div
+                        key={cert.id}
+                        onMouseEnter={() => setHoveredCertId(cert.id)}
+                        className="relative p-1"
+                      >
+                        <AnimatePresence>
+                          {hoveredCertId === cert.id && (
+                            <motion.span
+                              layoutId="aceternity-cert-hover"
+                              initial={{ opacity: 0 }}
+                              animate={{
+                                opacity: 1,
+                                transition: { duration: 0.16 },
+                              }}
+                              exit={{
+                                opacity: 0,
+                                transition: { duration: 0.16, delay: 0.08 },
+                              }}
+                              className="pointer-events-none absolute inset-0 rounded-[1.3rem] bg-accent/10 ring-1 ring-accent/25"
                             />
-                            {cert.date}
-                          </span>
-                        </div>
+                          )}
+                        </AnimatePresence>
+                        <SpotlightCard className="relative z-10 h-full p-5 sm:p-6">
+                          <div className="flex h-full flex-col justify-between">
+                            <div>
+                              <div className="flex items-start justify-between gap-3">
+                                <div
+                                  className={`flex h-9 min-w-9 items-center justify-center rounded-lg border px-2 font-mono text-[11px] font-semibold tracking-tight ${badge.accent}`}
+                                >
+                                  {badge.code}
+                                </div>
+                                <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-panel px-2.5 py-0.5 font-mono text-[10px] text-muted tabular-nums">
+                                  <Calendar
+                                    className="h-3 w-3 text-subtle"
+                                    aria-hidden="true"
+                                  />
+                                  {cert.date}
+                                </span>
+                              </div>
 
-                        <h3 className="mt-5 font-display text-lg font-semibold leading-snug tracking-tight text-foreground sm:text-[1.18rem]">
-                          {cert.title}
-                        </h3>
-                        <p className="mt-1.5 font-mono text-xs text-subtle">
-                          {cert.issuer} · {cert.category}
-                        </p>
+                              <h3 className="mt-4 font-display text-base font-semibold leading-snug tracking-tight text-foreground sm:text-lg">
+                                {cert.title}
+                              </h3>
+                              <p className="mt-1 font-mono text-[11px] text-subtle">
+                                {cert.issuer} · {cert.category}
+                              </p>
 
-                        <p className="mt-3.5 text-sm leading-relaxed text-muted">
-                          {cert.credentialNote}
-                        </p>
+                              <p className="mt-3 text-xs leading-relaxed text-muted sm:text-sm">
+                                {cert.credentialNote}
+                              </p>
+                            </div>
+
+                            <div className="mt-5 flex items-center justify-between gap-3 border-t border-border pt-3.5">
+                              <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-subtle">
+                                <ShieldCheck
+                                  className="h-3.5 w-3.5 text-accent-soft"
+                                  aria-hidden="true"
+                                />
+                                {cert.category}
+                              </span>
+
+                              <button
+                                type="button"
+                                onClick={() => setSelected(cert)}
+                                className="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-border bg-panel px-2.5 py-1 text-xs font-medium text-foreground transition-colors hover:border-border-strong hover:bg-surface-elevated"
+                              >
+                                <span>Details</span>
+                                <ChevronRight
+                                  className="h-3.5 w-3.5"
+                                  aria-hidden="true"
+                                />
+                              </button>
+                            </div>
+                          </div>
+                        </SpotlightCard>
                       </div>
-
-                      <div className="mt-6 flex items-center justify-between gap-3 border-t border-border pt-4">
-                        <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-subtle">
-                          <ShieldCheck
-                            className="h-3.5 w-3.5 text-accent-soft"
-                            aria-hidden="true"
-                          />
-                          {cert.year} Credential
-                        </span>
-
-                        <button
-                          type="button"
-                          onClick={() => setSelected(cert)}
-                          className="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-border bg-panel px-3 py-1.5 text-xs font-medium text-foreground transition-colors hover:border-border-strong hover:bg-surface-elevated"
-                        >
-                          <span>Details</span>
-                          <ChevronRight
-                            className="h-3.5 w-3.5"
-                            aria-hidden="true"
-                          />
-                        </button>
-                      </div>
-                    </div>
-                  </SpotlightCard>
-                </motion.div>
-              );
-            })}
+                    );
+                  })}
+                </div>
+              </motion.div>
+            ))}
           </AnimatePresence>
-        </motion.div>
+        </div>
 
         <Reveal delay={0.08} className="mt-6">
           <p className="flex items-center gap-2 font-mono text-xs text-subtle">
             <Info className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             <span>
-              Open any credential&apos;s Details drawer to view skills covered
-              and verification notes.
+              Open any credential&apos;s Details drawer to inspect skills
+              covered and verification notes.
             </span>
           </p>
         </Reveal>
