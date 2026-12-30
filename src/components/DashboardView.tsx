@@ -11,6 +11,7 @@ import {
   Layers,
 } from "lucide-react";
 import { PROFILE } from "@/data/portfolio";
+import { GitHubContributionStreak } from "./GitHubContributionStreak";
 import { GitHubShowcase } from "./GitHubShowcase";
 import { GitHubIcon } from "./Icons";
 import { LeetCodeDashboard } from "./LeetCodeDashboard";
@@ -163,6 +164,7 @@ export function DashboardView() {
               className="relative border-b border-border bg-background-alt py-16 sm:py-20"
             >
               <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+                <GitHubContributionStreak />
                 <GitHubShowcase standalone />
               </div>
               <div className="pointer-events-none mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
