@@ -17,13 +17,16 @@ import {
   Terminal,
 } from "lucide-react";
 import { useState } from "react";
-import { CopyButton } from "./CopyButton";
-import { GitHubIcon, LinkedInIcon } from "./Icons";
-import { BlueprintCrosshair, SpotlightCard } from "./MotionPrimitives";
-import { BackgroundBeams } from "./aceternity/BackgroundBeams";
-import { MovingBorderShell } from "./aceternity/MovingBorderShell";
-import { Spotlight } from "./aceternity/Spotlight";
-import { TextGenerateEffect } from "./aceternity/TextGenerateEffect";
+import { BackgroundBeams } from "@/components/aceternity/BackgroundBeams";
+import { MovingBorderShell } from "@/components/aceternity/MovingBorderShell";
+import { Spotlight } from "@/components/aceternity/Spotlight";
+import { TextGenerateEffect } from "@/components/aceternity/TextGenerateEffect";
+import { CopyButton } from "@/components/ui/CopyButton";
+import { GitHubIcon, LinkedInIcon } from "@/components/ui/Icons";
+import {
+  BlueprintCrosshair,
+  SpotlightCard,
+} from "@/components/ui/MotionPrimitives";
 
 type WorkbenchTab = "overview" | "stack" | "credentials";
 

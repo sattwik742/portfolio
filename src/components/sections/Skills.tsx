@@ -1,9 +1,8 @@
 "use client";
 
 import type { ComponentType, MouseEvent } from "react";
-import Link from "next/link";
 import {
-  ArrowUpRight,
+  ArrowDownRight,
   Code2,
   Cpu,
   Database,
@@ -15,7 +14,7 @@ import {
   BlueprintCrosshair,
   Reveal,
   SectionHeader,
-} from "./MotionPrimitives";
+} from "@/components/ui/MotionPrimitives";
 
 const ICON_MAP: Record<
   SkillCategory["iconName"],
@@ -53,17 +52,17 @@ export function Skills() {
             title="Technical stack & CS fundamentals"
             description="Structured overview across programming languages, frontend web technologies, relational databases, tooling, and core computer science subjects."
           />
-          <Link
-            href="/dashboard"
+          <a
+            href="#contributions"
             className="mb-12 inline-flex w-fit shrink-0 items-center gap-1.5 rounded-full border border-border bg-surface px-3.5 py-1.5 font-mono text-[11px] text-muted transition-colors hover:border-border-strong hover:text-foreground"
           >
             <span
               className="h-1.5 w-1.5 rounded-full bg-success"
               aria-hidden="true"
             />
-            <span>Live Coding Dashboard</span>
-            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-          </Link>
+            <span>Live Contributions</span>
+            <ArrowDownRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </a>
         </div>
 
         {/* Perfectly symmetrical 6-col hairline bento: Row 1 (2+2+2), Row 2 (3+3) */}

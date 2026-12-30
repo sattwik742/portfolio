@@ -7,47 +7,23 @@ export interface LeetCodeDifficultyStat {
   total: number;
 }
 
-export interface LeetCodeSubmission {
-  id: string;
-  title: string;
-  titleSlug: string;
-  timestamp: number;
-  lang: string;
-}
-
-export interface LeetCodeTopicStat {
-  tagName: string;
-  tagSlug: string;
-  problemsSolved: number;
-  level: "Fundamental" | "Intermediate" | "Advanced";
-}
-
-export interface LeetCodeLanguageStat {
-  languageName: string;
-  problemsSolved: number;
-}
-
-export interface LeetCodeDashboardData {
+export interface LeetCodeContributionsData {
   username: string;
   profileUrl: string;
   ranking: number | null;
-  reputation: number;
   streak: number;
   totalActiveDays: number;
   solvedTotal: number;
   questionsTotal: number;
   breakdown: LeetCodeDifficultyStat[];
-  languages: LeetCodeLanguageStat[];
-  topics: LeetCodeTopicStat[];
   submissionCalendar: Record<string, number>;
-  recentSubmissions: LeetCodeSubmission[];
   fetchedAt: string;
 }
 
 const LEETCODE_GRAPHQL_URL = "https://leetcode.com/graphql";
 
 const LEETCODE_QUERY = `
-  query getUserPortfolioStats($username: String!) {
+  query getUserContributions($username: String!) {
     allQuestionsCount {
       difficulty
       count
@@ -56,7 +32,6 @@ const LEETCODE_QUERY = `
       username
       profile {
         ranking
-        reputation
       }
       submitStatsGlobal {
         acSubmissionNum {
@@ -69,34 +44,6 @@ const LEETCODE_QUERY = `
         totalActiveDays
         submissionCalendar
       }
-      tagProblemCounts {
-        fundamental {
-          tagName
-          tagSlug
-          problemsSolved
-        }
-        intermediate {
-          tagName
-          tagSlug
-          problemsSolved
-        }
-        advanced {
-          tagName
-          tagSlug
-          problemsSolved
-        }
-      }
-      languageProblemCount {
-        languageName
-        problemsSolved
-      }
-    }
-    recentAcSubmissionList(username: $username, limit: 6) {
-      id
-      title
-      titleSlug
-      timestamp
-      lang
     }
   }
 `;
@@ -108,7 +55,6 @@ interface GraphQLResponse {
       username: string;
       profile?: {
         ranking?: number;
-        reputation?: number;
       };
       submitStatsGlobal?: {
         acSubmissionNum?: { difficulty: string; count: number }[];
@@ -118,37 +64,8 @@ interface GraphQLResponse {
         totalActiveDays?: number;
         submissionCalendar?: string;
       };
-      tagProblemCounts?: {
-        fundamental?: {
-          tagName?: string;
-          tagSlug?: string;
-          problemsSolved?: number;
-        }[];
-        intermediate?: {
-          tagName?: string;
-          tagSlug?: string;
-          problemsSolved?: number;
-        }[];
-        advanced?: {
-          tagName?: string;
-          tagSlug?: string;
-          problemsSolved?: number;
-        }[];
-      };
-      languageProblemCount?: {
-        languageName?: string;
-        problemsSolved?: number;
-      }[];
     } | null;
-    recentAcSubmissionList?: {
-      id?: string;
-      title?: string;
-      titleSlug?: string;
-      timestamp?: string;
-      lang?: string;
-    }[];
   };
-  errors?: { message?: string }[];
 }
 
 function normalizeLeetCodeUsername(raw: string): string {
@@ -188,7 +105,7 @@ export async function GET() {
         "Content-Type": "application/json",
         Accept: "application/json",
         Referer: "https://leetcode.com",
-        "User-Agent": "Mozilla/5.0 (compatible; PortfolioDashboard/1.0)",
+        "User-Agent": "Mozilla/5.0 (compatible; PortfolioAnalytics/1.0)",
       },
       body: JSON.stringify({
         query: LEETCODE_QUERY,
@@ -219,7 +136,7 @@ export async function GET() {
           ok: false,
           username,
           profileUrl,
-          error: `LeetCode profile "${username}" was not found. Update NEXT_PUBLIC_LEETCODE_USERNAME to your exact handle.`,
+          error: `LeetCode profile "${username}" was not found.`,
         },
         { status: 404 }
       );
@@ -263,73 +180,18 @@ export async function GET() {
       }
     }
 
-    const recentSubmissions: LeetCodeSubmission[] = (
-      json.data?.recentAcSubmissionList ?? []
-    )
-      .filter((s): s is Required<typeof s> => Boolean(s.title && s.titleSlug))
-      .map((s, idx) => ({
-        id: s.id || `${s.titleSlug}-${idx}`,
-        title: s.title,
-        titleSlug: s.titleSlug,
-        timestamp: Number(s.timestamp) || 0,
-        lang: s.lang || "code",
-      }));
-
-    const languages: LeetCodeLanguageStat[] = (
-      matchedUser.languageProblemCount ?? []
-    )
-      .filter(
-        (l): l is { languageName: string; problemsSolved: number } =>
-          Boolean(l.languageName) && typeof l.problemsSolved === "number"
-      )
-      .sort((a, b) => b.problemsSolved - a.problemsSolved);
-
-    const mapTopics = (
-      items:
-        | {
-            tagName?: string;
-            tagSlug?: string;
-            problemsSolved?: number;
-          }[]
-        | undefined,
-      level: LeetCodeTopicStat["level"]
-    ): LeetCodeTopicStat[] =>
-      (items ?? [])
-        .filter(
-          (t): t is { tagName: string; tagSlug: string; problemsSolved: number } =>
-            Boolean(t.tagName && t.tagSlug) &&
-            typeof t.problemsSolved === "number" &&
-            t.problemsSolved > 0
-        )
-        .map((t) => ({
-          tagName: t.tagName,
-          tagSlug: t.tagSlug,
-          problemsSolved: t.problemsSolved,
-          level,
-        }));
-
-    const topics: LeetCodeTopicStat[] = [
-      ...mapTopics(matchedUser.tagProblemCounts?.fundamental, "Fundamental"),
-      ...mapTopics(matchedUser.tagProblemCounts?.intermediate, "Intermediate"),
-      ...mapTopics(matchedUser.tagProblemCounts?.advanced, "Advanced"),
-    ].sort((a, b) => b.problemsSolved - a.problemsSolved);
-
     const rankingRaw = matchedUser.profile?.ranking;
-    const payload: LeetCodeDashboardData = {
+    const payload: LeetCodeContributionsData = {
       username: matchedUser.username,
       profileUrl: `https://leetcode.com/u/${matchedUser.username}/`,
       ranking:
         typeof rankingRaw === "number" && rankingRaw > 0 ? rankingRaw : null,
-      reputation: matchedUser.profile?.reputation ?? 0,
       streak: matchedUser.userCalendar?.streak ?? 0,
       totalActiveDays: matchedUser.userCalendar?.totalActiveDays ?? 0,
       solvedTotal: solvedMap.get("All") ?? 0,
       questionsTotal: totalMap.get("All") ?? 0,
       breakdown,
-      languages,
-      topics,
       submissionCalendar,
-      recentSubmissions,
       fetchedAt: new Date().toISOString(),
     };
 

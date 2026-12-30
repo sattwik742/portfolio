@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { PROFILE } from "@/data/portfolio";
 import { contactSchema } from "@/lib/contact-schema";
 
 const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000; // 10 minutes
@@ -49,10 +50,20 @@ function checkRateLimit(ip: string): {
   return { allowed: true, retryAfterSeconds: 0 };
 }
 
+function escapeHtml(input: string): string {
+  return input
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
 export async function GET() {
   return NextResponse.json({
     ok: true,
     service: "contact",
+    provider: process.env.RESEND_API_KEY?.trim() ? "resend" : "preview",
   });
 }
 
@@ -104,18 +115,90 @@ export async function POST(request: Request) {
     );
   }
 
-  const { name, subject, message, website } = parsed.data;
+  const { name, email, subject, message, website } = parsed.data;
 
-  // Silently accept honeypot submissions
+  // Silently accept honeypot submissions without sending email
   if (website.length > 0) {
     return NextResponse.json({
       ok: true,
+      mode: "accepted",
       message: "Message received. Thank you for reaching out!",
     });
   }
 
-  console.info("[contact] Validated submission received", {
-    sender: name,
+  const resendApiKey = process.env.RESEND_API_KEY?.trim();
+  const toEmail = process.env.CONTACT_TO_EMAIL?.trim() || PROFILE.email;
+  const fromEmail =
+    process.env.CONTACT_FROM_EMAIL?.trim() ||
+    "Portfolio Contact <onboarding@resend.dev>";
+
+  if (resendApiKey) {
+    try {
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 9000);
+
+      const safeName = escapeHtml(name);
+      const safeEmail = escapeHtml(email);
+      const safeSubject = escapeHtml(subject);
+      const safeMessage = escapeHtml(message).replace(/\n/g, "<br />");
+
+      const resendRes = await fetch("https://api.resend.com/emails", {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${resendApiKey}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          from: fromEmail,
+          to: [toEmail],
+          reply_to: email,
+          subject: `[Portfolio] ${subject}`,
+          text: `New portfolio message\n\nFrom: ${name} <${email}>\nSubject: ${subject}\n\n${message}`,
+          html: `
+            <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; line-height: 1.6; color: #111; max-width: 600px;">
+              <h2 style="margin: 0 0 16px; font-size: 18px;">New portfolio message</h2>
+              <p style="margin: 0 0 8px;"><strong>From:</strong> ${safeName} (${safeEmail})</p>
+              <p style="margin: 0 0 16px;"><strong>Subject:</strong> ${safeSubject}</p>
+              <div style="padding: 16px; border: 1px solid #e4e4e7; border-radius: 8px; background: #fafafa;">
+                ${safeMessage}
+              </div>
+            </div>
+          `,
+        }),
+        signal: controller.signal,
+      }).finally(() => clearTimeout(timeout));
+
+      if (!resendRes.ok) {
+        console.error("[contact-resend] Delivery failed", {
+          status: resendRes.status,
+        });
+        return NextResponse.json(
+          {
+            ok: false,
+            error: `Email delivery failed right now. Please email ${PROFILE.email} directly.`,
+          },
+          { status: 502 }
+        );
+      }
+
+      return NextResponse.json({
+        ok: true,
+        mode: "resend",
+        message: "Your message has been delivered! I'll get back to you soon.",
+      });
+    } catch {
+      return NextResponse.json(
+        {
+          ok: false,
+          error: `Unable to reach the email service right now. Please email ${PROFILE.email} directly.`,
+        },
+        { status: 502 }
+      );
+    }
+  }
+
+  // Graceful preview mode when RESEND_API_KEY is not configured yet
+  console.info("[contact-preview] Validated submission received", {
     subjectLength: subject.length,
     messageLength: message.length,
     receivedAt: new Date().toISOString(),
@@ -123,7 +206,7 @@ export async function POST(request: Request) {
 
   return NextResponse.json({
     ok: true,
-    message:
-      "Thank you for reaching out! Your message has been validated and received. For urgent inquiries, email sattwik211@gmail.com directly.",
+    mode: "preview",
+    message: `Message validated in preview mode. Set RESEND_API_KEY to enable inbox delivery, or email ${PROFILE.email} directly.`,
   });
 }

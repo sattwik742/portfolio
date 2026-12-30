@@ -15,13 +15,13 @@ import {
   X,
 } from "lucide-react";
 import { CERTIFICATES, PROFILE, type CertificateItem } from "@/data/portfolio";
-import { CopyButton } from "./CopyButton";
+import { CopyButton } from "@/components/ui/CopyButton";
 import {
   BlueprintCrosshair,
   Reveal,
   SectionHeader,
   SpotlightCard,
-} from "./MotionPrimitives";
+} from "@/components/ui/MotionPrimitives";
 
 type FilterValue = "All" | "2026" | "2024";
 
@@ -121,7 +121,7 @@ export function Certificates() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <SectionHeader
-            index="04"
+            index="05"
             eyebrow="Certificates"
             title="Verified learning & credentials"
             description="Official HackerRank and Google / Coursera certifications with instant live preview and direct verification links."

@@ -3,13 +3,13 @@
 import { motion } from "framer-motion";
 import { GraduationCap } from "lucide-react";
 import { EDUCATION } from "@/data/portfolio";
+import { TracingBeam } from "@/components/aceternity/TracingBeam";
 import {
   BlueprintCrosshair,
   Reveal,
   SectionHeader,
   SpotlightCard,
-} from "./MotionPrimitives";
-import { TracingBeam } from "./aceternity/TracingBeam";
+} from "@/components/ui/MotionPrimitives";
 
 export function Education() {
   return (

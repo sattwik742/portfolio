@@ -13,15 +13,15 @@ import {
 } from "lucide-react";
 import { PROFILE } from "@/data/portfolio";
 import { contactSchema, type ContactFormValues } from "@/lib/contact-schema";
-import { CopyButton } from "./CopyButton";
-import { GitHubIcon, LinkedInIcon } from "./Icons";
+import { BackgroundBeams } from "@/components/aceternity/BackgroundBeams";
+import { CopyButton } from "@/components/ui/CopyButton";
+import { GitHubIcon, LinkedInIcon } from "@/components/ui/Icons";
 import {
   BlueprintCrosshair,
   Reveal,
   SectionHeader,
   SpotlightCard,
-} from "./MotionPrimitives";
-import { BackgroundBeams } from "./aceternity/BackgroundBeams";
+} from "@/components/ui/MotionPrimitives";
 
 interface SubmitState {
   status: "idle" | "submitting" | "success" | "error";
@@ -141,7 +141,7 @@ export function Contact() {
 
       <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
-          index="05"
+          index="06"
           eyebrow="Contact"
           title="Let's build or collaborate"
           description="Seeking entry-level software engineering roles and internships. Reach out directly or send a validated message below."

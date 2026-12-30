@@ -126,10 +126,8 @@
   --color-accent-soft: var(--accent-soft);
   --color-success: var(--success);
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-display: var(--font-space-grotesk), var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-streak: var(--font-bricolage), var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
-  --font-streak-mono: var(--font-jetbrains-mono), var(--font-geist-mono), ui-monospace, monospace;
-  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+  --font-display: var(--font-bricolage), var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
 }
 
 @layer base {

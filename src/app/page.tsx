@@ -1,13 +1,13 @@
-import { Certificates } from "@/components/Certificates";
-import { Contact } from "@/components/Contact";
-import { DashboardTeaser } from "@/components/DashboardTeaser";
-import { Education } from "@/components/Education";
-import { Footer } from "@/components/Footer";
-import { Hero } from "@/components/Hero";
-import { Navbar } from "@/components/Navbar";
-import { Preloader } from "@/components/Preloader";
-import { Projects } from "@/components/Projects";
-import { Skills } from "@/components/Skills";
+import { Footer } from "@/components/layout/Footer";
+import { Navbar } from "@/components/layout/Navbar";
+import { Preloader } from "@/components/layout/Preloader";
+import { Certificates } from "@/components/sections/Certificates";
+import { Contact } from "@/components/sections/Contact";
+import { ContributionsSection } from "@/components/sections/ContributionsSection";
+import { Education } from "@/components/sections/Education";
+import { Hero } from "@/components/sections/Hero";
+import { Projects } from "@/components/sections/Projects";
+import { Skills } from "@/components/sections/Skills";
 
 export default function HomePage() {
   return (
@@ -18,7 +18,7 @@ export default function HomePage() {
         <Hero />
         <Education />
         <Skills />
-        <DashboardTeaser />
+        <ContributionsSection />
         <Projects />
         <Certificates />
         <Contact />

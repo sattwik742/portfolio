@@ -1,8 +1,7 @@
-import Link from "next/link";
 import { ArrowUp, FolderGit2 } from "lucide-react";
 import { NAV_ITEMS, PROFILE } from "@/data/portfolio";
-import { CopyButton } from "./CopyButton";
-import { GitHubIcon, LinkedInIcon } from "./Icons";
+import { CopyButton } from "@/components/ui/CopyButton";
+import { GitHubIcon, LinkedInIcon } from "@/components/ui/Icons";
 
 export function Footer() {
   return (
@@ -35,22 +34,14 @@ export function Footer() {
             <ul className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-muted">
               {NAV_ITEMS.map((item) => (
                 <li key={item.id}>
-                  <Link
-                    href={`/${item.href}`}
+                  <a
+                    href={item.href}
                     className="transition-colors hover:text-foreground"
                   >
                     {item.label}
-                  </Link>
+                  </a>
                 </li>
               ))}
-              <li>
-                <Link
-                  href="/dashboard"
-                  className="font-medium text-foreground transition-colors hover:text-accent"
-                >
-                  Dashboard
-                </Link>
-              </li>
             </ul>
           </nav>
 

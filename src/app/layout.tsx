@@ -1,14 +1,12 @@
-import { CustomCursor } from "@/components/CustomCursor";
-import { MotionProvider } from "@/components/MotionPrimitives";
-import { PROFILE, SITE_URL, buildPersonJsonLd } from "@/data/portfolio";
 import type { Metadata, Viewport } from "next";
 import {
   Bricolage_Grotesque,
   Geist,
-  Geist_Mono,
   JetBrains_Mono,
-  Space_Grotesk,
 } from "next/font/google";
+import { CustomCursor } from "@/components/layout/CustomCursor";
+import { MotionProvider } from "@/components/ui/MotionPrimitives";
+import { PROFILE, SITE_URL, buildPersonJsonLd } from "@/data/portfolio";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -17,20 +15,7 @@ const geistSans = Geist({
   display: "swap",
 });
 
-const spaceGrotesk = Space_Grotesk({
-  variable: "--font-space-grotesk",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  display: "swap",
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const bricolage = Bricolage_Grotesque({
+const bricolageDisplay = Bricolage_Grotesque({
   variable: "--font-bricolage",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
@@ -139,12 +124,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${geistSans.variable} ${spaceGrotesk.variable} ${geistMono.variable} ${bricolage.variable} ${jetbrainsMono.variable} dark h-full antialiased`}
+      className={`${geistSans.variable} ${bricolageDisplay.variable} ${jetbrainsMono.variable} dark h-full antialiased`}
     >
-      <body className="min-h-full bg-background text-foreground flex flex-col">
-        <script
-          dangerouslySetInnerHTML={{ __html: themeInitScript }}
-        />
+      <body className="min-h-full flex flex-col bg-background text-foreground">
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-md focus:bg-foreground focus:px-3.5 focus:py-2 focus:text-xs focus:font-medium focus:text-background"

@@ -1,25 +1,18 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { Download, Menu, X } from "lucide-react";
 import { NAV_ITEMS, PROFILE } from "@/data/portfolio";
-import { GitHubIcon, LinkedInIcon } from "./Icons";
+import { GitHubIcon, LinkedInIcon } from "@/components/ui/Icons";
 import { ThemeToggle } from "./ThemeToggle";
 
 export function Navbar() {
-  const pathname = usePathname();
-  const isHome = pathname === "/";
   const [activeId, setActiveId] = useState<string>("about");
   const [hoveredId, setHoveredId] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
 
-  const resolveHref = (href: string) => (isHome ? href : `/${href}`);
-
   useEffect(() => {
-    if (!isHome) return;
-
     const sections = NAV_ITEMS.map((item) =>
       document.getElementById(item.id)
     ).filter((el): el is HTMLElement => el !== null);
@@ -44,7 +37,7 @@ export function Navbar() {
 
     sections.forEach((section) => observer.observe(section));
     return () => observer.disconnect();
-  }, [isHome]);
+  }, []);
 
   useEffect(() => {
     function handleKeyDown(e: KeyboardEvent) {
@@ -81,8 +74,8 @@ export function Navbar() {
           <div className="flex h-14 items-center justify-between gap-3 px-3 sm:px-4">
             {/* Upgraded uppercase brand mark: emblem + SATTWIK. */}
             <a
-              href={resolveHref("#about")}
-              onClick={() => isHome && setActiveId("about")}
+              href="#about"
+              onClick={() => setActiveId("about")}
               aria-label={`${PROFILE.name} — back to top`}
               className="group flex shrink-0 items-center gap-2.5 rounded-full pr-1 focus-visible:outline-none"
             >
@@ -114,13 +107,13 @@ export function Navbar() {
             >
               <ul className="flex items-center gap-0.5">
                 {NAV_ITEMS.map((item) => {
-                  const isActive = isHome && activeId === item.id;
+                  const isActive = activeId === item.id;
                   const isHovered = hoveredId === item.id;
                   return (
                     <li key={item.id}>
                       <a
-                        href={resolveHref(item.href)}
-                        onClick={() => isHome && setActiveId(item.id)}
+                        href={item.href}
+                        onClick={() => setActiveId(item.id)}
                         onMouseEnter={() => setHoveredId(item.id)}
                         aria-current={isActive ? "true" : undefined}
                         className={`relative inline-flex items-center rounded-full px-3 py-1.5 text-xs font-medium whitespace-nowrap transition-colors duration-200 ${
@@ -247,13 +240,13 @@ export function Navbar() {
                 </div>
                 <ul className="flex flex-col gap-1">
                   {NAV_ITEMS.map((item) => {
-                    const isActive = isHome && activeId === item.id;
+                    const isActive = activeId === item.id;
                     return (
                       <li key={item.id}>
                         <a
-                          href={resolveHref(item.href)}
+                          href={item.href}
                           onClick={() => {
-                            if (isHome) setActiveId(item.id);
+                            setActiveId(item.id);
                             setMobileOpen(false);
                           }}
                           aria-current={isActive ? "true" : undefined}
